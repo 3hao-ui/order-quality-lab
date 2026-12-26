@@ -1,0 +1,155 @@
+{
+  "started_at_utc": "2026-12-10T14:38:13.129279+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "SQLAlchemy": "2.1.8",
+    "alembic": "1.20.1",
+    "PyMySQL": "1.2.4",
+    "cryptography": "51.0.1"
+  },
+  "scope": "Real MySQL 8.4.9 verification against disposable orderlab_test database.",
+  "status": "passed",
+  "tests_run": 9,
+  "passed": [
+    "test_01_mysql_environment_and_cleanup_guard",
+    "test_02_migrations_downgrade_upgrade_and_alembic_check",
+    "test_03_collation_case_sensitivity_and_char_length",
+    "test_04_cli_init_seed_inspect_and_no_secret_leak",
+    "test_05_full_http_business_chain_and_audit_on_mysql",
+    "test_06_mysql_rollback_and_trigger_fault_injection",
+    "test_07_mysql_innodb_concurrency_races",
+    "test_08_independent_mysql_join_groupby_reconciliation_and_anomalies",
+    "test_09_demo_mysql_and_sqlite_untouched"
+  ],
+  "failures": [],
+  "runtime_facts": {
+    "mysql_version": "8.4.9",
+    "session_sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "session_time_zone": "+00:00",
+    "session_transaction_isolation": "REPEATABLE-READ",
+    "table_engines": {
+      "alembic_version": "InnoDB",
+      "audit_events": "InnoDB",
+      "order_items": "InnoDB",
+      "orders": "InnoDB",
+      "payments": "InnoDB",
+      "products": "InnoDB",
+      "refunds": "InnoDB",
+      "sessions": "InnoDB",
+      "users": "InnoDB"
+    },
+    "concurrency": {
+      "same_idempotency_key": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          201
+        ],
+        "orders": 1,
+        "stock_p1": 18
+      },
+      "last_stock_race": {
+        "statuses": [
+          201,
+          409,
+          409,
+          409,
+          409,
+          409
+        ],
+        "final_stock_p6": 0
+      },
+      "pay_vs_pay": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "payments_rows": 1
+      },
+      "pay_vs_cancel": {
+        "winner_status": "paid",
+        "payments": 1,
+        "stock_p3": 8,
+        "outcomes": [
+          [
+            "pay",
+            200
+          ],
+          [
+            "cancel",
+            409
+          ],
+          [
+            "pay",
+            200
+          ],
+          [
+            "cancel",
+            409
+          ],
+          [
+            "pay",
+            200
+          ],
+          [
+            "cancel",
+            409
+          ]
+        ]
+      },
+      "refund_vs_refund": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "refunds_rows": 1,
+        "stock_p1": 18
+      },
+      "refund_vs_pay": {
+        "final_status": "refunded",
+        "payments": 1,
+        "refunds": 1,
+        "stock_p2": 29,
+        "outcomes": [
+          [
+            "refund",
+            200
+          ],
+          [
+            "pay",
+            200
+          ],
+          [
+            "refund",
+            200
+          ],
+          [
+            "pay",
+            200
+          ],
+          [
+            "refund",
+            200
+          ],
+          [
+            "pay",
+            200
+          ]
+        ]
+      }
+    }
+  },
+  "finished_at_utc": "2026-12-10T14:38:26.401927+00:00"
+}

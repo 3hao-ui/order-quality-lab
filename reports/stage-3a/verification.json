@@ -1,0 +1,29 @@
+{
+  "started_at_utc": "2026-12-10T14:31:53.230611+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "status": "passed",
+  "scope": "Stage 3.1 quote only: real HTTP, disposable SQLite, handwritten expected cents, independent SQL snapshots; no formal data, MySQL or concurrency claims.",
+  "planned_test_groups": 12,
+  "tests_run": 12,
+  "passed": [
+    "test_01_customer_only_authorization",
+    "test_02_strict_body_structure_and_price_tampering",
+    "test_03_product_id_strict_integer_and_bounds",
+    "test_04_quantity_strict_integer_and_bounds",
+    "test_05_item_count_and_duplicate_ids",
+    "test_06_discount_threshold_and_single_discount",
+    "test_07_shipping_threshold",
+    "test_08_subtotal_range_and_non_field_422",
+    "test_09_multiple_products_are_sorted_and_totals_are_integer_cents",
+    "test_10_next_quote_uses_current_database_price",
+    "test_11_missing_inactive_and_stock_boundaries_are_read_only",
+    "test_12_request_ids_openapi_and_safe_logs"
+  ],
+  "failures": [],
+  "http_requests_observed": 81,
+  "quote_read_only_snapshot_checks": 80,
+  "server_process_stopped": true,
+  "temporary_directory_removed": true,
+  "finished_at_utc": "2026-12-10T14:32:01.506777+00:00"
+}

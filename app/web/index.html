@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Quality Lab · 订单与退款质量验证平台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Order Quality Lab</h1>
+        <p class="subtitle">订单、库存、模拟支付、全额退款与对账质量验证工作台</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="health-badge" class="pill pill-neutral">服务检测中...</span>
+        <span id="session-badge" class="pill pill-neutral">未登录（匿名）</span>
+        <button id="logout-btn" type="button" class="btn btn-secondary" hidden>退出登录</button>
+        <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI 文档</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="global-banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="card" aria-labelledby="auth-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="auth-heading">1. 身份登录与会话状态</h2>
+          <p class="hint">Bearer Token 仅保存在当前页面 JS 内存中（不写入 localStorage/Cookie），刷新页面后需重新登录。</p>
+        </div>
+      </div>
+      <div class="auth-layout">
+        <form id="login-form" class="login-form">
+          <div class="field">
+            <label for="username-input">用户名</label>
+            <input id="username-input" name="username" type="text" maxlength="64" required autocomplete="off" placeholder="例如 student_a">
+          </div>
+          <div class="field">
+            <label for="password-input">密码</label>
+            <input id="password-input" name="password" type="password" maxlength="128" required autocomplete="off" placeholder="输入密码">
+          </div>
+          <div class="form-actions">
+            <button id="login-btn" type="submit" class="btn btn-primary">登录获取 Token</button>
+            <button id="me-btn" type="button" class="btn btn-secondary" hidden>校验当前会话 (/me)</button>
+          </div>
+        </form>
+        <div class="demo-accounts">
+          <div class="demo-title">本地教学演示账号（快捷填入，仅限本地演示）：</div>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-chip" data-demo-user="student_a" data-demo-pass="Study-A-2027!">student_a（普通用户 A）</button>
+            <button type="button" class="btn btn-chip" data-demo-user="student_b" data-demo-pass="Study-B-2027!">student_b（普通用户 B）</button>
+            <button type="button" class="btn btn-chip" data-demo-user="admin" data-demo-pass="Study-Admin-2027!">admin（管理员）</button>
+          </div>
+          <p class="hint-sm">提示：切换账号可交叉验证订单归属 404 隔离与管理员 403 权限拦截。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="customer-workspace" class="workspace-stack">
+      <section class="card" aria-labelledby="catalog-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="catalog-heading">2. 在售商品目录与购物清单</h2>
+            <p class="hint">公开列表包含零库存商品，不包含已下架商品；金额由服务端按整数分实时计算。</p>
+          </div>
+          <div class="header-tools">
+            <label class="checkbox-label">
+              <input id="allow-edge-qty" type="checkbox">
+              <span>允许超库存输入（测 409 拦截）</span>
+            </label>
+            <button id="refresh-products-btn" type="button" class="btn btn-secondary">刷新商品</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>商品名称</th>
+                <th>单价</th>
+                <th>当前库存</th>
+                <th>状态</th>
+                <th>购买数量 (1～99)</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="order-builder-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="order-builder-heading">3. 计价试算与幂等下单</h2>
+            <p class="hint">规则：满 20000 分（¥200.00）减 2000 分（¥20.00）；折后满 9900 分（¥99.00）免 1000 分（¥10.00）运费。</p>
+          </div>
+        </div>
+        <div class="builder-grid">
+          <div class="builder-controls">
+            <div class="field">
+              <label for="idempotency-key-input">Idempotency-Key（1～64 位 ASCII 字母/数字/_/-，区分大小写）</label>
+              <div class="inline-group">
+                <input id="idempotency-key-input" type="text" maxlength="64" placeholder="自动生成唯一请求键">
+                <button id="regen-key-btn" type="button" class="btn btn-secondary">生成新 Key</button>
+              </div>
+            </div>
+            <label class="checkbox-label">
+              <input id="keep-key-checkbox" type="checkbox">
+              <span>下单成功后保留当前 Key（用于演示 200 幂等重放或 409 同键改清单冲突）</span>
+            </label>
+            <div class="form-actions">
+              <button id="quote-btn" type="button" class="btn btn-secondary">试算报价 (只读)</button>
+              <button id="create-order-btn" type="button" class="btn btn-primary">提交订单</button>
+              <button id="probe-admin-btn" type="button" class="btn btn-warning">越权测试：访问管理员对账 (预期 403)</button>
+            </div>
+            <p class="hint-sm">防连点提示：前端提交期间会临时禁用按钮，但最终防重与库存扣减一致性的保护由服务端事务与唯一约束承担。</p>
+          </div>
+          <div id="quote-result-box" class="summary-box">
+            <div class="summary-empty">选择商品数量并登录普通用户后，点击“试算报价”或“提交订单”。</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="customer-orders-card" class="card" aria-labelledby="my-orders-heading" hidden>
+        <div class="card-header">
+          <div>
+            <h2 id="my-orders-heading">4. 我的订单（仅本人可见，时间展示为北京时间 UTC+8）</h2>
+            <p class="hint">待支付订单已占用库存，直到主动取消；支付后仅支持全额退款（含运费）。</p>
+          </div>
+          <div class="header-tools">
+            <button id="orders-prev-btn" type="button" class="btn btn-secondary">上一页</button>
+            <span id="orders-page-info" class="mono">第 1 页</span>
+            <button id="orders-next-btn" type="button" class="btn btn-secondary">下一页</button>
+            <button id="refresh-orders-btn" type="button" class="btn btn-secondary">刷新订单</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>订单 ID</th>
+                <th>状态</th>
+                <th>创建时间 (北京时间)</th>
+                <th>商品历史快照</th>
+                <th>金额明细 (分)</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="customer-orders-tbody"></tbody>
+          </table>
+        </div>
+        <div id="order-detail-panel" class="detail-panel" hidden></div>
+      </section>
+    </section>
+
+    <section id="admin-workspace" class="workspace-stack" hidden>
+      <section class="card" aria-labelledby="admin-reconcile-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="admin-reconcile-heading">管理员 1：账目对账汇总（只读）</h2>
+            <p class="hint">独立汇总支付表与退款表后关联订单表；发现异常只报告不自动修复。</p>
+          </div>
+          <div class="header-tools">
+            <button id="refresh-reconcile-btn" type="button" class="btn btn-primary">刷新对账结果</button>
+          </div>
+        </div>
+        <div id="reconcile-summary" class="kpi-grid"></div>
+        <div id="reconcile-anomalies-wrap" class="table-wrap" hidden>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>异常类别</th>
+                <th>订单 ID</th>
+                <th>流水 ID</th>
+                <th>期望 (支付/退款笔数与分)</th>
+                <th>实际 (支付/退款笔数与分)</th>
+              </tr>
+            </thead>
+            <tbody id="reconcile-anomalies-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="admin-products-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="admin-products-heading">管理员 2：全部商品只读列表（含已下架）</h2>
+            <p class="hint">用于验证普通用户列表与管理员列表的角色隔离差异。</p>
+          </div>
+          <button id="refresh-admin-products-btn" type="button" class="btn btn-secondary">刷新全部商品</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>商品名称</th>
+                <th>单价</th>
+                <th>当前库存</th>
+                <th>上下架状态</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="admin-orders-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="admin-orders-heading">管理员 3：全平台订单（只读分页）</h2>
+            <p class="hint">V1 规则：管理员可审计全部用户订单，不允许代用户支付、取消或退款。</p>
+          </div>
+          <div class="header-tools">
+            <button id="admin-orders-prev-btn" type="button" class="btn btn-secondary">上一页</button>
+            <span id="admin-orders-page-info" class="mono">第 1 页</span>
+            <button id="admin-orders-next-btn" type="button" class="btn btn-secondary">下一页</button>
+            <button id="refresh-admin-orders-btn" type="button" class="btn btn-secondary">刷新全量订单</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>订单 ID</th>
+                <th>用户 ID</th>
+                <th>状态</th>
+                <th>创建时间 (北京时间)</th>
+                <th>商品快照</th>
+                <th>金额明细 (分)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="card" aria-labelledby="inspector-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="inspector-heading">接口请求追踪面板（QA Request Inspector）</h2>
+          <p class="hint">记录最近 HTTP 状态码、服务端返回的 X-Request-ID 与脱敏 JSON 响应，便于对照服务端日志排障。</p>
+        </div>
+        <button id="clear-inspector-btn" type="button" class="btn btn-secondary">清空记录</button>
+      </div>
+      <div id="inspector-list" class="inspector-list">
+        <div class="summary-empty">尚无请求记录。</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

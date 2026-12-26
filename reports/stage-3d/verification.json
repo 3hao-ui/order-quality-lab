@@ -1,0 +1,325 @@
+{
+  "started_at_utc": "2026-12-10T14:32:26.472832+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "status": "passed",
+  "scope": "Stage 3.4: real HTTP against disposable SQLite; handwritten expected cents; independent sqlite3 state and audit checks; two finite simultaneous-cancellation experiments. No formal database changes, MySQL or production-load claims.",
+  "status_conflict_fixture_limit": "paid and refunded are isolated SQL fixtures only; no payment/refund API is claimed or exercised.",
+  "planned_test_groups": 14,
+  "tests_run": 14,
+  "passed": [
+    "test_01_normal_cancel_preserves_handwritten_money_and_releases_each_item_once",
+    "test_02_repeated_cancel_returns_same_order_without_stock_or_audit_changes",
+    "test_03_authentication_role_and_ownership_are_enforced_without_mutation",
+    "test_04_strict_order_path_empty_body_and_no_query_values_are_not_echoed",
+    "test_05_paid_and_refunded_sql_conflict_fixtures_cannot_cancel",
+    "test_06_catalog_price_name_and_inactive_changes_do_not_alter_release_or_snapshot",
+    "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+    "test_08_cancel_audit_insert_failure_rolls_back_status_and_stock",
+    "test_09_cancelled_order_survives_real_process_restart_without_releasing_again",
+    "test_10_two_simultaneous_cancels_of_one_order_release_and_audit_once",
+    "test_11_two_simultaneous_different_orders_add_shared_stock_without_lost_updates",
+    "test_12_immediate_and_exclusive_locks_return_503_then_recover_without_mutation",
+    "test_13_original_creation_key_replays_cancelled_and_new_key_creates_a_new_order",
+    "test_14_openapi_and_success_logs_correlate_orders_without_secret_values"
+  ],
+  "failures": [],
+  "request_count_excludes": "Preparation logins and server readiness probes.",
+  "http_requests_observed": 85,
+  "successful_cancel_responses": 21,
+  "full_database_unchanged_checks": 43,
+  "sqlite_concurrency_observations": [
+    {
+      "test": "test_10_two_simultaneous_cancels_of_one_order_release_and_audit_once",
+      "simultaneous_requests": 2,
+      "initial_statuses": [
+        200,
+        200
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "test": "test_11_two_simultaneous_different_orders_add_shared_stock_without_lost_updates",
+      "simultaneous_requests": 2,
+      "initial_statuses": [
+        200,
+        200
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        200
+      ]
+    }
+  ],
+  "sqlite_lock_observations": [
+    {
+      "lock_mode": "IMMEDIATE",
+      "status": 503,
+      "retry_after": "1",
+      "elapsed_seconds": 0.094,
+      "recovery_status": 200
+    },
+    {
+      "lock_mode": "EXCLUSIVE",
+      "status": 503,
+      "retry_after": "1",
+      "elapsed_seconds": 1.734,
+      "recovery_status": 200
+    }
+  ],
+  "real_restart_observations": [
+    {
+      "previous_process_stopped": true,
+      "new_process_pid_differs": true
+    }
+  ],
+  "verified_audit_observations": [
+    {
+      "test": "test_01_normal_cancel_preserves_handwritten_money_and_releases_each_item_once",
+      "order_id": 1,
+      "creation_request_id": "2703d775b86e44a1b064065b5c96c247",
+      "cancellation_audit_request_id": "37364576b08b42d79d71c62bf34a8d76",
+      "eligible_successful_cancel_request_ids": [
+        "37364576b08b42d79d71c62bf34a8d76"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000,
+        "103": 10
+      }
+    },
+    {
+      "test": "test_02_repeated_cancel_returns_same_order_without_stock_or_audit_changes",
+      "order_id": 1,
+      "creation_request_id": "380d39203095412093aa314df3d14457",
+      "cancellation_audit_request_id": "7c9c07d4f29c48f9992252658071da1a",
+      "eligible_successful_cancel_request_ids": [
+        "7c9c07d4f29c48f9992252658071da1a"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_04_strict_order_path_empty_body_and_no_query_values_are_not_echoed",
+      "order_id": 1,
+      "creation_request_id": "70a7d40c9867457c93edc4c0b6b74728",
+      "cancellation_audit_request_id": "6a1baea0f0ae464fbd3fea5d9633ca85",
+      "eligible_successful_cancel_request_ids": [
+        "6a1baea0f0ae464fbd3fea5d9633ca85"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_06_catalog_price_name_and_inactive_changes_do_not_alter_release_or_snapshot",
+      "order_id": 1,
+      "creation_request_id": "cc3a79e582b84baa8ca4fb41dca0e7e2",
+      "cancellation_audit_request_id": "c0d8d80984794282889689ed08f81027",
+      "eligible_successful_cancel_request_ids": [
+        "c0d8d80984794282889689ed08f81027"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 20,
+        "102": 33
+      }
+    },
+    {
+      "test": "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+      "order_id": 1,
+      "creation_request_id": "603f95774aab4930b5004dcc5b3ea6ca",
+      "cancellation_audit_request_id": "f7a8384b5a37445c9f457244edb286c5",
+      "eligible_successful_cancel_request_ids": [
+        "f7a8384b5a37445c9f457244edb286c5"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+      "order_id": 2,
+      "creation_request_id": "fede29e788604812bd8d060ca019ba96",
+      "cancellation_audit_request_id": "ccd58177cef1475b9cb15d365bd540f5",
+      "eligible_successful_cancel_request_ids": [
+        "ccd58177cef1475b9cb15d365bd540f5"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+      "order_id": 3,
+      "creation_request_id": "5f3f6afb3d96451185100dda2466fabf",
+      "cancellation_audit_request_id": "cf0bb25a9a89467d966feaa413f80ba0",
+      "eligible_successful_cancel_request_ids": [
+        "cf0bb25a9a89467d966feaa413f80ba0"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_08_cancel_audit_insert_failure_rolls_back_status_and_stock",
+      "order_id": 1,
+      "creation_request_id": "6d6ea67462764f1c8f43a4ba14d14de7",
+      "cancellation_audit_request_id": "aeb3540c70d0462886b30dfc2fa212bb",
+      "eligible_successful_cancel_request_ids": [
+        "aeb3540c70d0462886b30dfc2fa212bb"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_09_cancelled_order_survives_real_process_restart_without_releasing_again",
+      "order_id": 1,
+      "creation_request_id": "3f6ed9d92b174ca9b65d1f04f139c819",
+      "cancellation_audit_request_id": "cdd23255709b4f95bb5a4070e6f6b261",
+      "eligible_successful_cancel_request_ids": [
+        "cdd23255709b4f95bb5a4070e6f6b261"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_10_two_simultaneous_cancels_of_one_order_release_and_audit_once",
+      "order_id": 1,
+      "creation_request_id": "cf98cbff87964573ae66099e5821d1b5",
+      "cancellation_audit_request_id": "4b88aa69e7d447efae71e4c92fc8bd69",
+      "eligible_successful_cancel_request_ids": [
+        "4b88aa69e7d447efae71e4c92fc8bd69",
+        "8a557edc1f8944a2966d337cbfb129b4"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_11_two_simultaneous_different_orders_add_shared_stock_without_lost_updates",
+      "order_id": 1,
+      "creation_request_id": "be439bfcecf24ae3acfeed2881ec63d7",
+      "cancellation_audit_request_id": "1796503936e64abda1acf7c5306ac7c7",
+      "eligible_successful_cancel_request_ids": [
+        "1796503936e64abda1acf7c5306ac7c7"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "103": 10
+      }
+    },
+    {
+      "test": "test_11_two_simultaneous_different_orders_add_shared_stock_without_lost_updates",
+      "order_id": 2,
+      "creation_request_id": "176ce9ed6a4f400189744199adc67a48",
+      "cancellation_audit_request_id": "b13ab0ed297c4efd80da13d15d2bc2b7",
+      "eligible_successful_cancel_request_ids": [
+        "b13ab0ed297c4efd80da13d15d2bc2b7"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "103": 10
+      }
+    },
+    {
+      "test": "test_12_immediate_and_exclusive_locks_return_503_then_recover_without_mutation",
+      "order_id": 1,
+      "creation_request_id": "fa0b393e89174aa6b089c47c534ad77d",
+      "cancellation_audit_request_id": "2d14e645097a4829945635cbdeff12d3",
+      "eligible_successful_cancel_request_ids": [
+        "2d14e645097a4829945635cbdeff12d3"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_12_immediate_and_exclusive_locks_return_503_then_recover_without_mutation",
+      "order_id": 2,
+      "creation_request_id": "1b8216eedf3f466aa1205d90bb4761d3",
+      "cancellation_audit_request_id": "1123c4f6475c42c99dbcf2928b9e04f9",
+      "eligible_successful_cancel_request_ids": [
+        "1123c4f6475c42c99dbcf2928b9e04f9"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 1000,
+        "102": 1000
+      }
+    },
+    {
+      "test": "test_13_original_creation_key_replays_cancelled_and_new_key_creates_a_new_order",
+      "order_id": 1,
+      "creation_request_id": "2ed496eb5a2d4d69b552c9bdc5069b9a",
+      "cancellation_audit_request_id": "19d5d40d193d4a2291130fb8f5baa0eb",
+      "eligible_successful_cancel_request_ids": [
+        "19d5d40d193d4a2291130fb8f5baa0eb"
+      ],
+      "cancel_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    }
+  ],
+  "rollback_failure_responses": [
+    {
+      "test": "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+      "status": 500,
+      "request_id": "6f92c2a975ca4ac28ef22238c5725434"
+    },
+    {
+      "test": "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+      "status": 500,
+      "request_id": "e1ae69be954b425bbaecfe15b8d77a43"
+    },
+    {
+      "test": "test_07_second_stock_release_failure_rolls_back_every_prior_write",
+      "status": 500,
+      "request_id": "e2f6199f038247faab40632fe3218ae8"
+    },
+    {
+      "test": "test_08_cancel_audit_insert_failure_rolls_back_status_and_stock",
+      "status": 500,
+      "request_id": "20f4e5647be8487b90cb757962530cd9"
+    }
+  ],
+  "server_process_stopped": true,
+  "temporary_directory_removed": true,
+  "cleanup_attempts": 1,
+  "finished_at_utc": "2026-12-10T14:32:41.714663+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-11-16T13:38:52.647133+00:00",
+  "status": "failed",
+  "scope": "Actual offline rebuild through stage 4.1 in a fresh directory and virtual environment on the same Windows x64 computer. Python 3.12 already installed; not a second physical computer test.",
+  "error": "CalledProcessError: Command '['E:\\\\深圳小张\\\\order-quality-lab\\\\.venv\\\\Scripts\\\\python.exe', 'E:\\\\深圳小张\\\\.handoff-rehearsal\\\\深圳小张-测试项目\\\\tools\\\\bootstrap.py', '--verify']' returned non-zero exit status 1.",
+  "finished_at_utc": "2026-11-16T13:40:07.023492+00:00",
+  "failure_stage": "3a",
+  "business_groups_passed": 12,
+  "failure_kind": "Windows temporary SQLite cleanup: WinError32",
+  "note": "Offline dependency install and stages 1,2a,2b passed; stage3a assertions all passed but cleanup failed. This is not a passing full rebuild."
+}

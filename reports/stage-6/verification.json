@@ -1,0 +1,15 @@
+{
+  "started_at_utc": "2026-12-10T14:37:50.383431+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "scope": "Stage 6 same-server HTML/CSS/JS demo UI hosting, static safety audit, and end-to-end API flow.",
+  "status": "passed",
+  "tests_run": 3,
+  "passed": [
+    "test_01_static_assets_and_openapi_isolation",
+    "test_02_ui_security_offline_and_beijing_time_audit",
+    "test_03_end_to_end_ui_api_flows_customer_and_admin"
+  ],
+  "failures": [],
+  "finished_at_utc": "2026-12-10T14:38:01.616602+00:00"
+}

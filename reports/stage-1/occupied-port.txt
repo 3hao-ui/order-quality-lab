@@ -1,0 +1,9 @@
+Order Quality Lab: http://127.0.0.1:4414/health
+Press Ctrl+C to stop.
+INFO:     Started server process [26884]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 4414): 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+Startup failed. Check the error above and whether port 4414 is in use.

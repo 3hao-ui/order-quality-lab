@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-10T14:31:38.123136+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "status": "passed",
+  "scope": "Real HTTP against a disposable SQLite database; no formal database changes, MySQL or concurrency claims.",
+  "tests_run": 12,
+  "passed": [
+    "test_01_login_roles_random_tokens_and_hash_only_storage",
+    "test_02_login_strict_schema_and_safe_validation",
+    "test_03_bad_unknown_and_disabled_login_are_indistinguishable",
+    "test_04_me_returns_authenticated_identity_for_both_roles",
+    "test_05_missing_malformed_and_invalid_bearer_are_unauthorized",
+    "test_06_logout_revokes_only_the_current_session",
+    "test_07_expiration_uses_real_utc_seconds_including_equality",
+    "test_08_revoked_and_disabled_sessions_are_rejected_immediately",
+    "test_09_public_catalog_includes_zero_stock_and_excludes_inactive",
+    "test_10_admin_catalog_enforces_role_and_lists_inactive",
+    "test_11_sessions_survive_a_real_server_restart",
+    "test_12_openapi_bearer_and_correlated_logs_without_secrets"
+  ],
+  "failures": [],
+  "http_requests_observed": 88,
+  "temporary_directory_removed": true,
+  "finished_at_utc": "2026-12-10T14:31:52.148720+00:00"
+}

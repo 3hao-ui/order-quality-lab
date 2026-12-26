@@ -1,0 +1,27 @@
+{
+  "started_at_utc": "2026-12-10T14:31:28.064328+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "SQLAlchemy": "2.1.8",
+    "alembic": "1.20.1",
+    "argon2-cffi": "25.1.0"
+  },
+  "scope": "Isolated SQLite files; no login HTTP endpoints, MySQL or concurrency claims.",
+  "status": "passed",
+  "tests_run": 10,
+  "passed": [
+    "test_cli_errors_do_not_create_missing_database_or_expose_traceback",
+    "test_cli_init_is_repeatable_and_inspect_omits_secrets",
+    "test_database_path_is_relative_to_project_and_blank_is_rejected",
+    "test_downgrade_and_upgrade_on_disposable_database",
+    "test_failed_transaction_rolls_back_prior_stock_update",
+    "test_migration_matches_models_and_can_repeat",
+    "test_passwords_are_salted_and_verified",
+    "test_product_constraints_reject_invalid_direct_sql",
+    "test_seed_preserves_edits_and_fills_only_missing_rows",
+    "test_user_constraints_reject_invalid_direct_sql"
+  ],
+  "failures": [],
+  "finished_at_utc": "2026-12-10T14:31:37.091533+00:00"
+}

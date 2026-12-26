@@ -1,0 +1,17 @@
+{
+  "started_at_utc": "2026-12-10T14:38:01.932534+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "checks": [
+    "health_200_with_request_id",
+    "openapi_and_docs_http",
+    "http_404_with_matching_request_id",
+    "http_405_with_matching_request_id",
+    "request_log_correlated_and_query_omitted",
+    "stop_and_restart_same_port",
+    "invalid_configuration_rejected_4_cases",
+    "occupied_port_exits_with_explanation"
+  ],
+  "status": "passed",
+  "finished_at_utc": "2026-12-10T14:38:10.359082+00:00"
+}

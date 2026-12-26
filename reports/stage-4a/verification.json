@@ -1,0 +1,653 @@
+{
+  "started_at_utc": "2026-12-10T14:32:42.785279+00:00",
+  "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "status": "passed",
+  "scope": "Stage 4.1: real HTTP against disposable SQLite; handwritten expected cents; independent sqlite3 state, payment and audit checks; finite two-payment and pay-versus-cancel races. No formal database changes, gateway, real-money, MySQL or production-load claims.",
+  "fixture_limits": "refunded and corrupt paid-ledger records are isolated SQL fixtures only; no refund API is claimed.",
+  "harness_revision_notes": [
+    "An initial run passed 15/16 groups; the last group incorrectly treated retained request paths and diagnostic exception stacks as secret fields. Assertions were corrected to the established logging contract; application logging was not changed.",
+    "The initial run also exposed delayed Windows temporary-SQLite handle cleanup. The harness now collects exception cycles and retries removal at most four times, without ignoring cleanup failures. The final run verifies removal explicitly."
+  ],
+  "planned_test_groups": 16,
+  "tests_run": 16,
+  "passed": [
+    "test_01_handwritten_discount_and_shipping_amounts_are_paid_without_deducting_stock",
+    "test_02_replays_return_one_payment_and_ignore_unneeded_idempotency_header",
+    "test_03_authentication_role_and_ownership_are_enforced_without_mutation",
+    "test_04_strict_positive_id_empty_body_and_no_query_are_not_echoed",
+    "test_05_cancelled_and_refunded_orders_conflict_without_payment",
+    "test_06_paid_order_cannot_cancel_and_creation_key_replays_paid_snapshot",
+    "test_07_catalog_price_name_and_inactive_changes_do_not_reprice_payment",
+    "test_08_payment_insert_integrity_and_nonlock_errors_roll_back_every_write",
+    "test_09_paid_audit_insert_failure_rolls_back_payment_and_status",
+    "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+    "test_11_payment_replay_survives_real_server_process_restart",
+    "test_12_two_simultaneous_payments_share_one_ledger_and_one_audit",
+    "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+    "test_14_immediate_and_exclusive_locks_return_bounded_503_and_recover",
+    "test_15_storage_unique_order_foreign_key_positive_amount_and_timestamp_constraints",
+    "test_16_openapi_and_correlated_success_logs_do_not_expose_secrets"
+  ],
+  "failures": [],
+  "http_timeout_seconds": 12,
+  "request_count_excludes": "Preparation logins and server readiness probes.",
+  "http_requests_observed": 118,
+  "successful_payment_responses": 28,
+  "full_database_unchanged_checks": 68,
+  "sqlite_concurrency_observations": [
+    {
+      "test": "test_12_two_simultaneous_payments_share_one_ledger_and_one_audit",
+      "round": 1,
+      "order_id": 1,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "pay"
+      ],
+      "initial_statuses": [
+        200,
+        200
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        200
+      ]
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "round": 1,
+      "order_id": 1,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "cancel"
+      ],
+      "initial_statuses": [
+        200,
+        409
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        409
+      ],
+      "winner": "pay"
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "round": 2,
+      "order_id": 2,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "cancel"
+      ],
+      "initial_statuses": [
+        409,
+        200
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        409,
+        200
+      ],
+      "winner": "cancel"
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "round": 3,
+      "order_id": 3,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "cancel"
+      ],
+      "initial_statuses": [
+        409,
+        200
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        409,
+        200
+      ],
+      "winner": "cancel"
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "round": 4,
+      "order_id": 4,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "cancel"
+      ],
+      "initial_statuses": [
+        200,
+        409
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        409
+      ],
+      "winner": "pay"
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "round": 5,
+      "order_id": 5,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "cancel"
+      ],
+      "initial_statuses": [
+        200,
+        409
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        409
+      ],
+      "winner": "pay"
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "round": 6,
+      "order_id": 6,
+      "simultaneous_requests": 2,
+      "actions": [
+        "pay",
+        "cancel"
+      ],
+      "initial_statuses": [
+        200,
+        409
+      ],
+      "explicit_retry_counts": [
+        0,
+        0
+      ],
+      "final_statuses": [
+        200,
+        409
+      ],
+      "winner": "pay"
+    }
+  ],
+  "sqlite_lock_observations": [
+    {
+      "lock_mode": "IMMEDIATE",
+      "status": 503,
+      "retry_after": "1",
+      "elapsed_seconds": 0.109,
+      "recovery_status": 200
+    },
+    {
+      "lock_mode": "EXCLUSIVE",
+      "status": 503,
+      "retry_after": "1",
+      "elapsed_seconds": 1.766,
+      "recovery_status": 200
+    }
+  ],
+  "real_restart_observations": [
+    {
+      "previous_process_stopped": true,
+      "new_process_pid_differs": true
+    }
+  ],
+  "verified_audit_observations": [
+    {
+      "test": "test_01_handwritten_discount_and_shipping_amounts_are_paid_without_deducting_stock",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "53e6b5a5357e45ba9e61c2c79422d68a",
+      "payment_audit_request_id": "df2f0078e8de4a45abc99e87625da357",
+      "eligible_successful_pay_request_ids": [
+        "df2f0078e8de4a45abc99e87625da357"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996,
+        "103": 1000
+      }
+    },
+    {
+      "test": "test_01_handwritten_discount_and_shipping_amounts_are_paid_without_deducting_stock",
+      "order_id": 2,
+      "payment_id": 2,
+      "amount_cents": 3500,
+      "creation_request_id": "4a97938c7f054384a8951017be9617bc",
+      "payment_audit_request_id": "2be30e89219c42db9b81712d9d31444c",
+      "eligible_successful_pay_request_ids": [
+        "2be30e89219c42db9b81712d9d31444c"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996,
+        "103": 999
+      }
+    },
+    {
+      "test": "test_02_replays_return_one_payment_and_ignore_unneeded_idempotency_header",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "528901e89a5e413791a4c96ebde0a30f",
+      "payment_audit_request_id": "767af1d9d8c148deae11f5ba3ca5fb12",
+      "eligible_successful_pay_request_ids": [
+        "767af1d9d8c148deae11f5ba3ca5fb12"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_04_strict_positive_id_empty_body_and_no_query_are_not_echoed",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "29e9a1a32cc844808671f1ed06607fb5",
+      "payment_audit_request_id": "4a60543003e940c9a2ccd9777100c79c",
+      "eligible_successful_pay_request_ids": [
+        "4a60543003e940c9a2ccd9777100c79c"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_06_paid_order_cannot_cancel_and_creation_key_replays_paid_snapshot",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "5b09c6ca94a74bad9abe870205e21acf",
+      "payment_audit_request_id": "85716be312044b00929a63a85db414db",
+      "eligible_successful_pay_request_ids": [
+        "85716be312044b00929a63a85db414db"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_07_catalog_price_name_and_inactive_changes_do_not_reprice_payment",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "588726c08dd146bcb456546b560ba01d",
+      "payment_audit_request_id": "244dd3e262de49069596eb1ef8034b67",
+      "eligible_successful_pay_request_ids": [
+        "244dd3e262de49069596eb1ef8034b67"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 17,
+        "102": 29
+      }
+    },
+    {
+      "test": "test_08_payment_insert_integrity_and_nonlock_errors_roll_back_every_write",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 3500,
+      "creation_request_id": "2fe7c3f65b7a488f98f8bb13e7730fe5",
+      "payment_audit_request_id": "e71a970809bc45fb99ccb8830d560060",
+      "eligible_successful_pay_request_ids": [
+        "e71a970809bc45fb99ccb8830d560060"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 999
+      }
+    },
+    {
+      "test": "test_08_payment_insert_integrity_and_nonlock_errors_roll_back_every_write",
+      "order_id": 2,
+      "payment_id": 2,
+      "amount_cents": 3500,
+      "creation_request_id": "5976929089f242aaa3c1fe020b378c7a",
+      "payment_audit_request_id": "15d4fa03ecbc4df984ec9facdf27ccea",
+      "eligible_successful_pay_request_ids": [
+        "15d4fa03ecbc4df984ec9facdf27ccea"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 998
+      }
+    },
+    {
+      "test": "test_09_paid_audit_insert_failure_rolls_back_payment_and_status",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "ad0006fff6814c958faf27fdc35765b0",
+      "payment_audit_request_id": "3ad5095ca1f847c7b179cf87bf6cfb68",
+      "eligible_successful_pay_request_ids": [
+        "3ad5095ca1f847c7b179cf87bf6cfb68"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "e4e8154bae04473394f5aa231c2286f3",
+      "payment_audit_request_id": "08843d1ffd274218b03c0fe4dfac0f61",
+      "eligible_successful_pay_request_ids": [
+        "08843d1ffd274218b03c0fe4dfac0f61"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "e4e8154bae04473394f5aa231c2286f3",
+      "payment_audit_request_id": "08843d1ffd274218b03c0fe4dfac0f61",
+      "eligible_successful_pay_request_ids": [
+        "08843d1ffd274218b03c0fe4dfac0f61"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_11_payment_replay_survives_real_server_process_restart",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "f83fba2a5d0740d7a84299c1b1bc2d83",
+      "payment_audit_request_id": "2a6ec624c36540ed90efa5c24f417b93",
+      "eligible_successful_pay_request_ids": [
+        "2a6ec624c36540ed90efa5c24f417b93"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_12_two_simultaneous_payments_share_one_ledger_and_one_audit",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "b61f9c630aa748cab8a924e58318a220",
+      "payment_audit_request_id": "55cfae2617ab4f83af5b12b248104b66",
+      "eligible_successful_pay_request_ids": [
+        "55cfae2617ab4f83af5b12b248104b66",
+        "6fe0f1bd47444b7fb381589081714916"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 3500,
+      "creation_request_id": "328537aafede43e7b69ec8fdcc0ab571",
+      "payment_audit_request_id": "0beee0731c9e4afdb468de5f7f394de9",
+      "eligible_successful_pay_request_ids": [
+        "0beee0731c9e4afdb468de5f7f394de9"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 999
+      }
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "order_id": 4,
+      "payment_id": 2,
+      "amount_cents": 3500,
+      "creation_request_id": "25e9b39bd034429fa484f001f6b16337",
+      "payment_audit_request_id": "546845600f7449969bd2f1f411205576",
+      "eligible_successful_pay_request_ids": [
+        "546845600f7449969bd2f1f411205576"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 998
+      }
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "order_id": 5,
+      "payment_id": 3,
+      "amount_cents": 3500,
+      "creation_request_id": "ee83dcdc50a44914a004bf53cb1ed020",
+      "payment_audit_request_id": "b3f99dafd1c44767ad0f12b710a6d56d",
+      "eligible_successful_pay_request_ids": [
+        "b3f99dafd1c44767ad0f12b710a6d56d"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 997
+      }
+    },
+    {
+      "test": "test_13_simultaneous_pay_and_cancel_have_exactly_one_winner",
+      "order_id": 6,
+      "payment_id": 4,
+      "amount_cents": 3500,
+      "creation_request_id": "e5ed8a919a7b4171be1bff3775d25975",
+      "payment_audit_request_id": "9ad9190d6ed6483e94838ef23ee50d6f",
+      "eligible_successful_pay_request_ids": [
+        "9ad9190d6ed6483e94838ef23ee50d6f"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 996
+      }
+    },
+    {
+      "test": "test_14_immediate_and_exclusive_locks_return_bounded_503_and_recover",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 3500,
+      "creation_request_id": "fa387011246f4e90ac2c3e8ea4113998",
+      "payment_audit_request_id": "f515e921ccd2411aa95d832ecc6d4e3d",
+      "eligible_successful_pay_request_ids": [
+        "f515e921ccd2411aa95d832ecc6d4e3d"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 999
+      }
+    },
+    {
+      "test": "test_14_immediate_and_exclusive_locks_return_bounded_503_and_recover",
+      "order_id": 2,
+      "payment_id": 2,
+      "amount_cents": 3500,
+      "creation_request_id": "cb03fc2af62d4fcda9250d21109965fb",
+      "payment_audit_request_id": "e8c48e5a9f78424babec2c1e3805887d",
+      "eligible_successful_pay_request_ids": [
+        "e8c48e5a9f78424babec2c1e3805887d"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "103": 998
+      }
+    },
+    {
+      "test": "test_15_storage_unique_order_foreign_key_positive_amount_and_timestamp_constraints",
+      "order_id": 1,
+      "payment_id": 1,
+      "amount_cents": 19300,
+      "creation_request_id": "82276e67e8594fe5b023d878f2f190c3",
+      "payment_audit_request_id": "63cfb7c3a7474df08d20ca135ef26036",
+      "eligible_successful_pay_request_ids": [
+        "63cfb7c3a7474df08d20ca135ef26036"
+      ],
+      "payment_count": 1,
+      "paid_audit_count": 1,
+      "verified_current_stock": {
+        "101": 997,
+        "102": 996
+      }
+    }
+  ],
+  "rollback_failure_responses": [
+    {
+      "test": "test_08_payment_insert_integrity_and_nonlock_errors_roll_back_every_write",
+      "status": 500,
+      "request_id": "52e3f7c4f82d450bbd2c71d8b1c97397"
+    },
+    {
+      "test": "test_08_payment_insert_integrity_and_nonlock_errors_roll_back_every_write",
+      "status": 500,
+      "request_id": "5f5be3a6019a4602910a405829899fcb"
+    },
+    {
+      "test": "test_09_paid_audit_insert_failure_rolls_back_payment_and_status",
+      "status": 500,
+      "request_id": "a4e1df4a99c2477987b3c13488c1c7f4"
+    },
+    {
+      "test": "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+      "status": 500,
+      "request_id": "dd2d11b2630c4f8691fc675946b0c9c3"
+    },
+    {
+      "test": "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+      "status": 500,
+      "request_id": "fcb14b232a3e4f1fbf5a8a2b06e48361"
+    },
+    {
+      "test": "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+      "status": 500,
+      "request_id": "9faa83df17c2454cba5121332b926424"
+    },
+    {
+      "test": "test_10_paid_with_missing_mismatched_or_noninteger_ledger_is_not_false_success",
+      "status": 500,
+      "request_id": "36d88a4aef594f20b98e80cea2abb6be"
+    }
+  ],
+  "storage_constraint_observations": [
+    {
+      "constraint_case": "missing-order",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "null-order",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "zero-amount",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "negative-amount",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "null-amount",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "fractional-amount",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "text-amount",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "zero-time",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "negative-time",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "null-time",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "fractional-time",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "text-time",
+      "integrity_error": true
+    },
+    {
+      "constraint_case": "duplicate-order",
+      "integrity_error": true
+    }
+  ],
+  "server_process_stopped": true,
+  "temporary_directory_removed": true,
+  "finished_at_utc": "2026-12-10T14:32:58.882728+00:00"
+}

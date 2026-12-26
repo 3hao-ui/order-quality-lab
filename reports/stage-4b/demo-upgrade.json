@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-11-17T11:03:05.908440+00:00",
+  "status": "passed",
+  "scope": "Formal demo database schema upgrade only; no HTTP test orders or refund fixtures inserted.",
+  "before_revision": "0005_payments",
+  "after_revision": "0006_refunds",
+  "old_business_rows_unchanged": true,
+  "row_counts": {
+    "users": 3,
+    "products": 6,
+    "sessions": 0,
+    "orders": 0,
+    "order_items": 0,
+    "audit_events": 0,
+    "payments": 0,
+    "refunds": 0
+  },
+  "migrations_0001_through_0005_match_previous_verified_hashes": true
+}

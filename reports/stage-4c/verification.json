@@ -1,0 +1,30 @@
+{
+  "started_at_utc": "2026-12-10T14:33:19.365126+00:00",
+  "python": "3.12.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "status": "passed",
+  "scope": "Stage 4.3: read-only administrator reconciliation over real HTTP; handwritten summaries; independent sqlite3 aggregation and docs matrix as expectation; isolated anomaly fixtures; duplicate/orphan flows in a rebuilt constraint-free disposable database; no formal database writes or repairs.",
+  "fixture_limits": "Invalid ledger rows exist only in disposable databases; normal pending/paid/cancelled/refunded orders are created through real HTTP APIs.",
+  "planned_test_groups": 14,
+  "tests_run": 14,
+  "passed": [
+    "test_01_permissions_contract_headers_and_rejections",
+    "test_02_openapi_documents_admin_reconciliation",
+    "test_03_empty_database_baseline",
+    "test_04_normal_chain_matches_handwritten_cents",
+    "test_05_independent_sql_aggregation_matches_response",
+    "test_06_full_database_snapshot_unchanged",
+    "test_07_missing_payment_and_payment_amount_mismatch",
+    "test_08_missing_refund_and_refund_amount_mismatch",
+    "test_09_unexpected_flows_for_wrong_states",
+    "test_10_duplicate_and_orphan_flows_in_rebuilt_database",
+    "test_11_anomaly_ordering_and_consistent_flag",
+    "test_12_logs_correlated_and_secrets_redacted",
+    "test_13_restart_keeps_read_only_reconciliation",
+    "test_14_formal_demo_database_untouched"
+  ],
+  "failures": [],
+  "http_requests_observed": 107,
+  "full_database_unchanged_checks": 3,
+  "temporary_cleanup_attempts": 1
+}

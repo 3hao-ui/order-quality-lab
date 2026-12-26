@@ -1,0 +1,16 @@
+{
+  "recorded_at_utc": "2026-11-16T11:11:57.499856+00:00",
+  "status": "passed",
+  "revision": "0004_audit_events",
+  "matches_previous_handoff_sha256": true,
+  "database_sha256": "12a96b1fce1f3b2ce2036524912a4dd40dab66767889aafa1edf72aee63a5a7d",
+  "counts": {
+    "users": 3,
+    "products": 6,
+    "sessions": 0,
+    "orders": 0,
+    "order_items": 0,
+    "audit_events": 0
+  },
+  "scope": "Read-only inspection. Formal demo DB bytes equal the previous stage handoff manifest; no stage3d test writes or migration required."
+}

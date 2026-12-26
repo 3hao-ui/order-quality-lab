@@ -1,0 +1,22 @@
+[project]
+name = "order-quality-lab"
+version = "0.1.0"
+description = "Personal QA practice project: orders, refunds and reconciliation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.162.0",
+    "uvicorn==0.54.0",
+    "SQLAlchemy==2.1.8",
+    "alembic==1.20.1",
+    "argon2-cffi==25.1.0",
+    "PyMySQL==1.2.4",
+    "cryptography==51.0.1",
+    "pytest==9.2.0",
+    "requests==2.34.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "mysql: tests requiring real MySQL 8 disposable *_test database",
+]

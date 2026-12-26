@@ -1,0 +1,584 @@
+{
+  "info": {
+    "name": "Order Quality Lab API Suite",
+    "_postman_id": "a1b2c3d4-order-quality-lab-v1",
+    "description": "End-to-end QA collection covering health, auth/roles, quote boundaries, idempotent orders & ownership, pay/refund/cancel state machine, admin reconciliation, and logout revocation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Response includes X-Request-ID header', function () {",
+          "  pm.response.to.have.header('X-Request-ID');",
+          "  pm.expect(pm.response.headers.get('X-Request-ID').length).to.eql(32);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health & Catalog",
+      "item": [
+        {
+          "name": "Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Service status is ok', () => pm.expect(body.status).to.eql('ok'));"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{base_url}}/health" }
+        },
+        {
+          "name": "Public Active Products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().items;",
+                  "pm.test('Only active products returned (5 items)', () => pm.expect(items.length).to.eql(5));",
+                  "pm.test('Includes zero-stock product id=4', () => pm.expect(items.some(p => p.id === 4 && p.stock === 0)).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{base_url}}/api/v1/products" }
+        }
+      ]
+    },
+    {
+      "name": "02 Auth & Roles",
+      "item": [
+        {
+          "name": "Login student_a",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('Role is customer', () => pm.expect(data.user.role).to.eql('customer'));",
+                  "pm.environment.set('student_a_token', data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"{{student_a_user}}\",\"password\":\"{{student_a_pass}}\"}" },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login student_b",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.environment.set('student_b_token', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"{{student_b_user}}\",\"password\":\"{{student_b_pass}}\"}" },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('Role is admin', () => pm.expect(data.user.role).to.eql('admin'));",
+                  "pm.environment.set('admin_token', data.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\":\"{{admin_user}}\",\"password\":\"{{admin_pass}}\"}" },
+            "url": "{{base_url}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Customer Blocked From Admin Reconciliation (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Error code HTTP_403', () => pm.expect(pm.response.json().code).to.eql('HTTP_403'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/admin/reconciliation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Quote Boundaries",
+      "item": [
+        {
+          "name": "Quote 9899 Cents (Shipping 1000)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const q = pm.response.json();",
+                  "pm.test('Hand-calculated 9899 + 1000 = 10899', () => {",
+                  "  pm.expect(q.subtotal_cents).to.eql(9899);",
+                  "  pm.expect(q.discount_cents).to.eql(0);",
+                  "  pm.expect(q.shipping_cents).to.eql(1000);",
+                  "  pm.expect(q.total_cents).to.eql(10899);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":2,\"quantity\":2},{\"product_id\":6,\"quantity\":99}]}" },
+            "url": "{{base_url}}/api/v1/orders/quote"
+          }
+        },
+        {
+          "name": "Quote 20000 Cents (Discount 2000, Free Shipping)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const q = pm.response.json();",
+                  "pm.test('Hand-calculated 20000 - 2000 = 18000', () => {",
+                  "  pm.expect(q.subtotal_cents).to.eql(20000);",
+                  "  pm.expect(q.discount_cents).to.eql(2000);",
+                  "  pm.expect(q.shipping_cents).to.eql(0);",
+                  "  pm.expect(q.total_cents).to.eql(18000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":3,\"quantity\":1}]}" },
+            "url": "{{base_url}}/api/v1/orders/quote"
+          }
+        },
+        {
+          "name": "Quote Rejects Tampered Price Field (422)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));",
+                  "pm.test('VALIDATION_ERROR returned', () => pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":1,\"quantity\":1,\"unit_price_cents\":1}]}" },
+            "url": "{{base_url}}/api/v1/orders/quote"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Orders Idempotency & Ownership",
+      "item": [
+        {
+          "name": "Create Order (201)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('idem_key', 'pm-' + Date.now() + '-' + Math.floor(Math.random() * 10000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "const o = pm.response.json();",
+                  "pm.test('Order is pending with total 19800', () => {",
+                  "  pm.expect(o.status).to.eql('pending');",
+                  "  pm.expect(o.total_cents).to.eql(19800);",
+                  "});",
+                  "pm.environment.set('order_id', String(o.id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Idempotency-Key", "value": "{{idem_key}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":1,\"quantity\":2}]}" },
+            "url": "{{base_url}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Replay Same Key & Body (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Returns same order_id', () => pm.expect(String(pm.response.json().id)).to.eql(pm.environment.get('order_id')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Idempotency-Key", "value": "{{idem_key}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":1,\"quantity\":2}]}" },
+            "url": "{{base_url}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Same Key Different Body Conflict (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Idempotency-Key", "value": "{{idem_key}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":2,\"quantity\":1}]}" },
+            "url": "{{base_url}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Cross-User Order Detail Denied (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 for other customer', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_b_token}}" }],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Pay Refund & Cancel State Machine",
+      "item": [
+        {
+          "name": "Pay Order (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Payment amount equals 19800', () => pm.expect(pm.response.json().amount_cents).to.eql(19800));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/pay"
+          }
+        },
+        {
+          "name": "Cancel Paid Order Forbidden (409)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/cancel"
+          }
+        },
+        {
+          "name": "Refund Order (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Full refund equals 19800', () => pm.expect(pm.response.json().amount_cents).to.eql(19800));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/orders/{{order_id}}/refund"
+          }
+        },
+        {
+          "name": "Create Second Order For Cancel",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('cancel_idem_key', 'pm-canc-' + Date.now() + '-' + Math.floor(Math.random() * 10000));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.environment.set('cancel_order_id', String(pm.response.json().id));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{student_a_token}}" },
+              { "key": "Idempotency-Key", "value": "{{cancel_idem_key}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"product_id\":2,\"quantity\":1}]}" },
+            "url": "{{base_url}}/api/v1/orders"
+          }
+        },
+        {
+          "name": "Cancel Second Order (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Status is cancelled', () => pm.expect(pm.response.json().status).to.eql('cancelled'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/orders/{{cancel_order_id}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Admin Audit & Reconciliation",
+      "item": [
+        {
+          "name": "Admin All Products (Includes Inactive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Includes 6 products with inactive id=5', () => {",
+                  "  const items = pm.response.json().items;",
+                  "  pm.expect(items.length).to.eql(6);",
+                  "  pm.expect(items.some(p => p.id === 5 && p.active === false)).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/v1/admin/products"
+          }
+        },
+        {
+          "name": "Admin All Orders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Total >= 2', () => pm.expect(pm.response.json().total).to.be.at.least(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/v1/admin/orders?page=1&page_size=20"
+          }
+        },
+        {
+          "name": "Admin Reconciliation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const rec = pm.response.json();",
+                  "pm.test('Reconciliation is consistent', () => pm.expect(rec.consistent).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": "{{base_url}}/api/v1/admin/reconciliation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Logout & Revocation",
+      "item": [
+        {
+          "name": "Logout student_a (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/auth/logout"
+          }
+        },
+        {
+          "name": "Revoked Token Rejected (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": ["pm.test('Status 401', () => pm.response.to.have.status(401));"]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{student_a_token}}" }],
+            "url": "{{base_url}}/api/v1/auth/me"
+          }
+        }
+      ]
+    }
+  ]
+}

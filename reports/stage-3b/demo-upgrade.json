@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-11-04T16:56:17.485698+00:00",
+  "status": "passed",
+  "revision": "0003_orders_items",
+  "existing_table_rows_unchanged": true,
+  "existing_counts": {
+    "users": 3,
+    "products": 6,
+    "sessions": 0
+  },
+  "order_count": 0,
+  "order_item_count": 0,
+  "scope": "Real local demo database upgraded from 0002; no order fixtures inserted."
+}
