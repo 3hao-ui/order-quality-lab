@@ -1,21 +1,24 @@
-# 订单与退款质量验证平台（Order Quality Lab）
+# 极简数码商城质量实验室（Order Quality Lab）
 
-`Python 3.12` | `FastAPI` | `SQLite 24/28 (4 skipped) · MySQL 8.4.9 28/28` | `Stage 6 UI 3/3` | `Zero CDN`
+`Python 3.12` | `FastAPI` | `SQLite 28/32 (4 skipped) · MySQL 8.4 CI 32/32` | `Stage 6 UI 3/3` | `Zero CDN`
 
-项目定位：面向软件测试实习求职的个人软件测试实践项目。
+> 基于 FastAPI + SQLAlchemy + Alembic 构建的订单交易、库存并发防超卖与只读财务对账质量验证平台：融合**极简数码商城**与 **QA 测试审计台**双视图，覆盖整数“分”计价边界、`Idempotency-Key` 幂等重放/冲突、RBAC 越权拦截、状态机流转、MySQL 8.4 六线程并发防超卖与 5 大一键闭环剧本。
+>
+> **在线演示（国内直连・免登录体验）**：https://modelscope.cn/studios/NATHAN03/order-quality-lab  
+> **GitHub 源码与 CI**：https://github.com/3hao-ui/order-quality-lab
 
-**当前状态：技术 V1（第 0～8 阶段）全部完成并验收通过，前端已升级为 V3.0 摄影棚实拍双视图（Dual-View）架构**（后端基于 FastAPI + SQLAlchemy + Alembic，支持 SQLite 与真实 MySQL 8.4.9 双库；配备同服务双视图演示页面、9 组本地摄影棚实拍与动效媒体资产、服务端免密演示直登接口 `POST /api/v1/auth/demo-login`、R01～R10 测试用例集、Postman 集合、`pytest + requests + SQL` 自动化套件与求职演示/面试材料；SQLite 24/28 通过（4 项 MySQL 并发测试按预期跳过），MySQL 8.4.9 28/28 全量通过，Stage 6 UI 3/3 通过；用户个人集中学习与动手补充练习待本人完成）。最新进度记录以 [STATUS.md](STATUS.md) 为准。
+---
 
-换电脑时先阅读上级目录的 [交接说明.md](../交接说明.md)，以解压后的实际目录为准。
-
-## V3.0 摄影棚实拍双视图（Dual-View）架构与精修亮点
+## 核心功能亮点
 
 工业暖极简数码精品店 × 精密 QA 审计工作台双模式自由切换，**零外部 CDN 依赖、零构建链、零内联脚本、前端零明文密码、Token 仅驻留页面内存**（`app/web/*` 零外部资源与零 DOM XSS 危险 API）：
 
-- **V3.0 核心升级**：
-  - **零前端明文凭据**：彻底移除前端硬编码演示密码与 `data-demo-pass` / `data-quick-pass`，所有一键演示登录统一调用服务端 `POST /api/v1/auth/demo-login`（支持 `ORDERLAB_ENABLE_DEMO_LOGIN=0` 环境变量一键关闭）；手动登录表单 `POST /api/v1/auth/login` 保留用于 401 鉴权测试。
-  - **摄影棚实拍图库 + 动态 Hero 横幅 + 商品 Quick-View 详情弹窗**：双栏 Hero 展示本地 `hero_desk_cinema.webp` 实景动效；商品卡片、购物袋抽屉、凑单推荐与订单缩略图升级为本地 `720×480` 实拍图（加载异常时自动平滑回退内联 `<svg>` 矢量插画）；点击商品图或标题打开 Apple Store 风格详情弹窗，支持 3 条硬件工艺参数、满减权益提示、实时同步加购步进器，以及 `#1` 键盘静态高清图 / `prod_1_turntable.webp` 动态光影检视切换。
-  - **PB-05 会话无损审计闭环**：`PB-05` 改用临时管理员 Token 执行对账并即时调用 `/api/v1/auth/logout` 吊销，在视图 2 显示绿色/红色核验回执（`consistent=true` · 净支付），全程保留 `student_a` 买家会话不覆盖；同步完善管理员订单买家标识映射、移动端紧凑会话徽章与凑单推荐差额过滤。
+### V3.0 核心升级
+
+- **零前端明文凭据**：彻底移除前端硬编码演示密码与 `data-demo-pass` / `data-quick-pass`，所有一键演示登录统一调用服务端 `POST /api/v1/auth/demo-login`（默认仅限本机、`15 分钟`短效、支持 `ORDERLAB_ENABLE_DEMO_LOGIN=0` 与 `production` 环境 Fail-Closed 403；云端公网演示需显式开启 `ORDERLAB_ENV=public-demo` + `ORDERLAB_DEMO_ALLOW_PROXY=1`）；手动登录表单 `POST /api/v1/auth/login` 保留用于 401 鉴权测试。
+- **云网关穿透鉴权头兼容**：服务端支持 `X-OrderLab-Token` 透传头（避免反向代理网关剥离/覆写标准 `Authorization` 头导致匿名访客 `401/403`），前端本机直连保留双发 `Authorization: Bearer`，非本机环境仅发 `X-OrderLab-Token`，并在追踪抽屉与复制 `cURL` 中全量脱敏。
+- **摄影棚实拍图库 + 动态 Hero 横幅 + 商品 Quick-View 详情弹窗**：双栏 Hero 展示本地 `hero_desk_cinema.webp` 实景动效；商品卡片、购物袋抽屉、凑单推荐与订单缩略图升级为本地 `720×480` 实拍图（加载异常时自动平滑回退内联 `<svg>` 矢量插画）；点击商品图或标题打开 Apple Store 风格详情弹窗，支持 3 条硬件工艺参数、满减权益提示、实时同步加购步进器，以及 `#1` 键盘静态高清图 / `prod_1_turntable.webp` 动态光影检视切换。
+- **PB-05 会话无损审计闭环**：`PB-05` 使用临时管理员 Token 执行对账并即时调用 `/api/v1/auth/logout` 吊销，在视图 2 显示绿色/红色核验回执（`consistent=true` · 净支付），全程保留 `student_a` 买家会话不覆盖；同步完善管理员订单买家标识映射、移动端紧凑会话徽章与凑单推荐差额过滤。
 
 ### 视图 1（默认）：极简数码商城（Storefront）
 
@@ -29,7 +32,7 @@
 ### 视图 2：QA 测试与审计台（QA Workbench）
 
 - **`data-testid` DOM X-Ray 透视开关**：一键叠加虚线轮廓与 `data-testid` 标识标签，方便编写 UI 自动化定位与现场演示。
-- **5 大核心剧本一键演练（`PB-01`～`PB-05`）与批跑器**：支持单剧本触发及“一键连跑 5 大核心剧本”，实时汇总 `X / 5 PASS` 结果：
+- **5 大核心剧本一键演练（`PB-01`～`PB-05`）与批跑器**：支持单剧本触发及“一键连跑 5 大核心剧本”，实时汇总 `5 / 5 PASS` 结果：
   1. `PB-01`：幂等下单重放（`201 → 200`，不重扣库存）
   2. `PB-02`：同 Key 改清单冲突（预期 `409`）
   3. `PB-03`：超库存下单拦截（预期 `409`）
@@ -38,12 +41,14 @@
 - **交互式 4 节点订单生命周期状态机**：实时高亮联动 `pending 待支付` → `paid 已支付` → `refunded 已退款`（以及分支 `cancelled 已取消`）。
 - **故障注入与权限探测**：内置 `allow-edge-qty` 越界数量开关（验证 `409` 拦截）、`Idempotency-Key` 保留/重放/冲突控制（`200` / `409`）与越权对账探测（`403`）。
 - **Stripe 风格管理员财务对账仪表盘**：清晰展示 `账目 100% 守恒 (consistent)` 护盾横幅、KPI 指标卡片、异常明细表、全量商品（含已下架）与全平台只读订单视图。
-- **内置 R01～R10 QA 覆盖度档案（Coverage Dossier）**：映射 10 大验收域、48 条测试用例（`TC-001`～`TC-048`）、28 项 `pytest` 自动化测试与 6 线程 MySQL 8 InnoDB 并发竞争验证；支持按 `P0`、幂等、财务、安全标签筛选并一键联动对应剧本演练。
+- **内置 R01～R10 QA 覆盖度档案（Coverage Dossier）**：映射 10 大验收域、48 条测试用例（`TC-001`～`TC-048`）、32 项 `pytest` 自动化测试与 6 线程 MySQL 8.4 InnoDB 并发竞争验证；支持按 `P0`、幂等、财务、安全标签筛选并一键联动对应剧本演练。
 
 ### 全局悬浮工具：可折叠请求追踪面板（Request Inspector）
 
-- **右下角悬浮胶囊与 macOS 深色抽屉**：实时记录最近 25 条请求的方法、状态码、耗时（`ms`）、脱敏请求/响应 JSON（隐藏 `password` 与 `access_token`、`Authorization` 掩码为 `Bearer <TOKEN>`）。
+- **右下角悬浮胶囊与深色抽屉**：实时记录最近 25 条请求的方法、状态码、耗时（`ms`）、脱敏请求/响应 JSON（隐藏 `password` 与 `access_token`，`Authorization` 与 `X-OrderLab-Token` 均掩码脱敏）。
 - **一键复制排障凭证**：支持一键复制 `X-Request-ID` 与脱敏 `cURL` 命令，直接对照服务端结构化日志或终端复现。
+
+---
 
 ## 1. 快速启动（SQLite 或真实 MySQL 8）
 
@@ -64,49 +69,44 @@ $env:ORDERLAB_DATABASE_URL = 'mysql+pymysql://orderlab:OrderLab-Local-2027!@127.
 - 接口文档（OpenAPI）：`/docs`
 - 健康检查：`/health`
 
-演示账号（公开教学凭据，见 [docs/05-database.md](docs/05-database.md)）：
+演示账号（公开演示角色，见 [docs/05-database.md](docs/05-database.md)）：
 - 普通买家：`student_a` / `student_b`（用于商城下单、归属隔离、越权验证）
 - 管理员：`admin`（用于全量商品、全平台订单与只读对账）
 
-> **安全设计说明**：前端代码（`app/web/*`）不包含任何明文密码或凭据常量；一键演示登录由服务端 `POST /api/v1/auth/demo-login` 托管，并可通过环境变量 `ORDERLAB_ENABLE_DEMO_LOGIN=0` 彻底关闭。生产环境应仅启用标准鉴权流程与独立密钥管理。
-
-## 2. Docker 一键运行（兼容 Hugging Face Spaces 7860 端口）
+## 2. Docker 容器化部署（适配魔搭创空间 `7860` 端口）
 
 ```bash
 docker build -t order-quality-lab .
 docker run --rm -p 7860:7860 order-quality-lab
 ```
 
-镜像基于 `python:3.12-slim`，构建期预执行 `python -m app.db init` 并将 `/app/data` 授权可写（兼容非 root `uid=1000` 运行环境），容器启动时自动执行幂等迁移并监听 `0.0.0.0:${PORT:-7860}`。
+镜像基于 `python:3.12-slim` 并使用阿里云国内 PyPI 源加速构建，默认将演示 SQLite 种子库建于 `/tmp/orderlab.sqlite3`（容器重启自动还原干净演示库），默认以 `ORDERLAB_ENV=public-demo` + `ORDERLAB_DEMO_ALLOW_PROXY=1` 监听 `0.0.0.0:${PORT:-7860}`。
 
-## 3. 运行测试与验证命令
+## 3. 运行测试与 GitHub Actions CI
+
+仓库已配置双任务 [GitHub Actions CI](.github/workflows/ci.yml)（`sqlite-and-ui-gates` 与 `mysql84-concurrency`）：
 
 ```powershell
-# 1) pytest 自动化套件（SQLite：24 passed, 4 skipped）
-.\.venv\Scripts\python.exe -m pytest -v --junitxml=reports/stage-7/junit-sqlite.xml
+# 1) pytest 自动化套件（SQLite：28 passed, 4 skipped）
+.\.venv\Scripts\python.exe -m pytest -v
 
-# 2) pytest 自动化套件（真实 MySQL 8.4.9 全量：28 passed, 0 skipped）
+# 2) pytest 自动化套件（真实 MySQL 8.4 全量：32 passed, 0 skipped）
 $env:ORDERLAB_PYTEST_BACKEND = 'mysql'
-.\.venv\Scripts\python.exe -m pytest -v --junitxml=reports/stage-7/junit-mysql.xml
+.\.venv\Scripts\python.exe -m pytest -v
 
-# 3) 阶段专项验收脚本
-.\.venv\Scripts\python.exe scripts/check_stage5_mysql.py   # 真实 MySQL 8（9 组）
-.\.venv\Scripts\python.exe scripts/check_stage6_ui.py      # 演示页面安全、离线与端到端 API（3 组）
+# 3) 阶段专项门禁脚本
+.\.venv\Scripts\python.exe scripts/check_stage1.py     # HTTP 烟雾与日志关联（8 项）
+.\.venv\Scripts\python.exe scripts/check_stage2a.py    # 数据库迁移与约束（10 项）
+.\.venv\Scripts\python.exe scripts/check_stage2b.py    # 认证、会话与角色隔离（12 项）
+.\.venv\Scripts\python.exe scripts/check_stage6_ui.py  # 演示页面安全、离线与端到端 API（3 项）
 ```
 
-## 4. 核心文档与作品集入口
+## 4. 核心工程文档
 
-- [需求与验收规则 (R01～R10)](docs/01-需求与验收.md)
+- [需求与验收规则（R01～R10）](docs/01-需求与验收.md)
 - [系统架构](docs/02-系统架构.md) 与 [分阶段实施计划](docs/03-实施计划.md)
 - [MySQL 8 双库运行与并发差异](docs/14-mysql.md) 与 [演示页面验收指南](docs/15-demo-ui.md)
 - [R01～R10 需求覆盖追溯矩阵与 48 条测试用例](docs/16-test-cases.md)
 - [Postman 接口集合与使用说明](postman/README.md)
 - [独立 SQL 核对脚本（快照与 MySQL 对账）](sql/02-mysql-reconciliation.sql)
-- [第 7 阶段测试执行报告](reports/stage-7/README.md)
-- [第 8 阶段：5 分钟演示脚本、简历草稿、15 道面试问答与学习清单](docs/17-demo-and-interview.md)
-
-## 5. 简历与面试口径提醒
-
-- 如实表述为**个人软件测试实践项目**，不冒充企业实习经历或线上故障。
-- 清楚区分 AI 辅助搭建的被测业务系统与本人实际运行验证、手工/自动化测试设计与分析结论。
-- 教学练习包 [qa-intern-starter](../qa-intern-starter/README.md) 的旧接口规则与测试数字不混入本项目。
+- [测试执行报告](reports/stage-7/README.md)
