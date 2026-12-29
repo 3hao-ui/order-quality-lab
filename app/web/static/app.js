@@ -1019,14 +1019,19 @@
       button = null,
       suppressAuthReset = false,
       tokenOverride = null,
+      omitAuth = false,
     } = options;
     const reqHeaders = { ...headers };
-    if (tokenOverride) {
-      reqHeaders.Authorization = "Bearer " + tokenOverride;
-      reqHeaders["X-OrderLab-Token"] = tokenOverride;
-    } else if (state.token) {
-      reqHeaders.Authorization = `Bearer ${state.token}`;
-      reqHeaders["X-OrderLab-Token"] = state.token;
+    const isLocalDirect =
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "::1";
+    const authToken = omitAuth ? null : (tokenOverride || state.token);
+    if (authToken) {
+      reqHeaders["X-OrderLab-Token"] = authToken;
+      if (isLocalDirect) {
+        reqHeaders.Authorization = tokenOverride ? "Bearer " + tokenOverride : `Bearer ${state.token}`;
+      }
     }
     let serializedBody = undefined;
     if (body !== undefined) {
@@ -2741,6 +2746,7 @@
       body: { username, password },
       button,
       suppressAuthReset: true,
+      omitAuth: true,
     });
     return applyAuthLoginResult(res, username, options);
   }
@@ -2750,6 +2756,7 @@
       body: { account: accountKey },
       button,
       suppressAuthReset: true,
+      omitAuth: true,
     });
     return applyAuthLoginResult(res, accountKey, options);
   }
@@ -3045,6 +3052,7 @@
         const adminLogin = await apiFetch("POST", "/api/v1/auth/demo-login", {
           body: { account: "admin" },
           suppressAuthReset: true,
+          omitAuth: true,
         });
         const adminToken = adminLogin.ok ? adminLogin.data?.access_token : null;
         if (!adminToken) {
