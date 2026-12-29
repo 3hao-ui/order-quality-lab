@@ -817,8 +817,11 @@
   function sanitizeHeaders(headersObj) {
     const clean = {};
     for (const [k, v] of Object.entries(headersObj || {})) {
-      if (k.toLowerCase() === "authorization") {
+      const lower = k.toLowerCase();
+      if (lower === "authorization") {
         clean[k] = "Bearer <TOKEN>";
+      } else if (lower === "x-orderlab-token") {
+        clean[k] = "<TOKEN>";
       } else {
         clean[k] = String(v);
       }
@@ -1020,8 +1023,10 @@
     const reqHeaders = { ...headers };
     if (tokenOverride) {
       reqHeaders.Authorization = "Bearer " + tokenOverride;
+      reqHeaders["X-OrderLab-Token"] = tokenOverride;
     } else if (state.token) {
       reqHeaders.Authorization = `Bearer ${state.token}`;
+      reqHeaders["X-OrderLab-Token"] = state.token;
     }
     let serializedBody = undefined;
     if (body !== undefined) {

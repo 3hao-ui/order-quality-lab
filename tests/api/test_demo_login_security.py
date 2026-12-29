@@ -100,3 +100,56 @@ def test_demo_login_public_demo_proxy_opt_in(db_session_factory):
             current = identity.authenticate(session, token)
             assert current.user.username == "student_a"
             identity.logout(session, current)
+
+
+def test_proxy_safe_token_header_fallback(base_url, http_session):
+    login = http_session.post(
+        f"{base_url}/api/v1/auth/demo-login",
+        json={"account": "student_a"},
+        timeout=10,
+    )
+    assert login.status_code == 200
+    token = login.json()["access_token"]
+
+    # 1. Only X-OrderLab-Token (simulates gateway stripping Authorization)
+    r_only = http_session.get(
+        f"{base_url}/api/v1/auth/me",
+        headers={"X-OrderLab-Token": token},
+        timeout=10,
+    )
+    assert r_only.status_code == 200
+    assert r_only.json()["username"] == "student_a"
+
+    # 2. X-OrderLab-Token takes precedence when Authorization is overwritten by gateway
+    r_override = http_session.get(
+        f"{base_url}/api/v1/auth/me",
+        headers={
+            "Authorization": "Bearer gateway-overwritten-token",
+            "X-OrderLab-Token": token,
+        },
+        timeout=10,
+    )
+    assert r_override.status_code == 200
+    assert r_override.json()["username"] == "student_a"
+
+    # 3. Invalid X-OrderLab-Token fails with 401
+    r_bad = http_session.get(
+        f"{base_url}/api/v1/auth/me",
+        headers={"X-OrderLab-Token": "invalid"},
+        timeout=10,
+    )
+    assert r_bad.status_code == 401
+
+    # 4. Logout via X-OrderLab-Token revokes the session
+    r_out = http_session.post(
+        f"{base_url}/api/v1/auth/logout",
+        headers={"X-OrderLab-Token": token},
+        timeout=10,
+    )
+    assert r_out.status_code == 200
+    r_after = http_session.get(
+        f"{base_url}/api/v1/auth/me",
+        headers={"X-OrderLab-Token": token},
+        timeout=10,
+    )
+    assert r_after.status_code == 401

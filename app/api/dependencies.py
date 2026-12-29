@@ -22,7 +22,13 @@ Database = Annotated[Session, Depends(get_db)]
 
 
 def get_identity(db: Database,
+                 request: Request,
                  credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> Identity:
+    # Support proxy-safe X-OrderLab-Token when a cloud gateway (e.g. ModelScope Studios)
+    # strips or overwrites the standard Authorization header.
+    proxy_token = request.headers.get("X-OrderLab-Token")
+    if proxy_token is not None:
+        return authenticate(db, proxy_token.strip())
     if credentials is None:
         raise unauthorized()
     return authenticate(db, credentials.credentials)
