@@ -1,0 +1,76 @@
+name: OrderLab Quality CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sqlite-and-ui-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Stage 1 verification gate
+        run: python scripts/check_stage1.py
+
+      - name: Run Stage 2A verification gate
+        run: python scripts/check_stage2a.py
+
+      - name: Run Stage 2B verification gate
+        run: python scripts/check_stage2b.py
+
+      - name: Run Stage 6 UI & offline security gate
+        run: python scripts/check_stage6_ui.py
+
+      - name: Run pytest suite on SQLite
+        run: python -m pytest -q
+
+  mysql84-concurrency:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: rootpass
+          MYSQL_DATABASE: orderlab_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -prootpass --silent"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run full pytest suite on MySQL 8.4 (30/30 incl. 6-thread InnoDB concurrency)
+        env:
+          ORDERLAB_PYTEST_BACKEND: mysql
+          ORDERLAB_TEST_MYSQL_URL: mysql+pymysql://root:rootpass@127.0.0.1:3306/orderlab_test
+        run: python -m pytest -q

@@ -1,4 +1,5 @@
 import hashlib
+import os
 import re
 import secrets
 import time
@@ -12,7 +13,10 @@ from app.core.security import hash_password, verify_password
 from app.models import AuthSession, User
 
 TOKEN_LIFETIME_SECONDS = 24 * 60 * 60
+DEMO_TOKEN_LIFETIME_SECONDS = 15 * 60
 TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_-]{43}")
+DEMO_QUICK_ACCOUNTS = frozenset({"student_a", "student_b", "admin"})
+DEMO_ALLOWED_HOSTS = frozenset({"127.0.0.1", "::1", "localhost", "testclient"})
 # Unknown usernames still pay the normal password-verification cost.
 _DUMMY_PASSWORD_HASH = hash_password("unused-local-demo-placeholder")
 
@@ -40,6 +44,30 @@ def login(db: Session, username: str, password: str) -> tuple[str, User]:
     db.add(AuthSession(user_id=user.id, token_hash=digest_token(token),
                        expires_at=int(time.time()) + TOKEN_LIFETIME_SECONDS))
     db.commit()  # Persist successfully before returning a usable token.
+    return token, user
+
+
+def demo_login(db: Session, account: str, client_host: str | None = None) -> tuple[str, User]:
+    env_mode = os.getenv("ORDERLAB_ENV", "local-demo").strip().lower()
+    if env_mode in ("prod", "production", "staging"):
+        raise HTTPException(status_code=403, detail="Demo quick-login is disabled in production")
+    if os.getenv("ORDERLAB_ENABLE_DEMO_LOGIN", "1").strip().lower() in ("0", "false", "no", "off"):
+        raise HTTPException(status_code=403, detail="Demo quick-login is disabled")
+    allow_proxy = (
+        env_mode == "public-demo"
+        and os.getenv("ORDERLAB_DEMO_ALLOW_PROXY", "0").strip().lower() in ("1", "true", "yes", "on")
+    )
+    if not allow_proxy and client_host is not None and client_host not in DEMO_ALLOWED_HOSTS:
+        raise HTTPException(status_code=403, detail="Demo quick-login is restricted to localhost")
+    if account not in DEMO_QUICK_ACCOUNTS:
+        raise unauthorized("Invalid credentials")
+    user = db.scalar(select(User).where(User.username == account))
+    if user is None or not user.active:
+        raise unauthorized("Invalid credentials")
+    token = secrets.token_urlsafe(32)
+    db.add(AuthSession(user_id=user.id, token_hash=digest_token(token),
+                       expires_at=int(time.time()) + DEMO_TOKEN_LIFETIME_SECONDS))
+    db.commit()
     return token, user
 
 

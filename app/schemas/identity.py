@@ -9,6 +9,11 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1, max_length=128)
 
 
+class DemoLoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    account: Literal["student_a", "student_b", "admin"]
+
+
 class UserResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int

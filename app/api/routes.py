@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from app.api.dependencies import AdminIdentity, CurrentIdentity, CustomerIdentity, Database
 from app.models import Product
-from app.schemas.identity import (ErrorResponse, LoginRequest, LoginResponse, LogoutResponse,
+from app.schemas.identity import (DemoLoginRequest, ErrorResponse, LoginRequest, LoginResponse, LogoutResponse,
                                   ProductListResponse, UserResponse, ValidationErrorResponse)
 from app.services import identity
 from app.schemas.quote import QuoteRequest, QuoteResponse
@@ -32,6 +32,15 @@ def login(body: LoginRequest, db: Database):
     """Log in with a seeded demo account; token lifetime is 24 hours."""
     token, user = identity.login(db, body.username, body.password)
     return LoginResponse(access_token=token, expires_in=identity.TOKEN_LIFETIME_SECONDS,
+                         user=UserResponse.model_validate(user))
+
+
+@router.post("/auth/demo-login", response_model=LoginResponse, include_in_schema=False)
+def demo_login(body: DemoLoginRequest, db: Database, request: Request):
+    """Localhost-only demo quick-login (short 15-min TTL, disabled in production/off-switch)."""
+    client_host = request.client.host if request.client else None
+    token, user = identity.demo_login(db, body.account, client_host=client_host)
+    return LoginResponse(access_token=token, expires_in=identity.DEMO_TOKEN_LIFETIME_SECONDS,
                          user=UserResponse.model_validate(user))
 
 

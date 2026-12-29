@@ -3,21 +3,492 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Order Quality Lab · 订单与退款质量验证平台</title>
+  <title>OrderLab · 极简桌面外设与订单质量验证台</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
+  <!-- Hidden inline SVG product studio sprite (zero external assets) -->
+  <svg id="svg-sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <linearGradient id="stage-porcelain" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F6F6F3"/>
+        <stop offset="100%" stop-color="#ECECE7"/>
+      </linearGradient>
+      <linearGradient id="stage-muted" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F2F2EE"/>
+        <stop offset="100%" stop-color="#E6E6E1"/>
+      </linearGradient>
+      <radialGradient id="studio-shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#18181B" stop-opacity="0.18"/>
+        <stop offset="62%" stop-color="#18181B" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="alu-frame" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E4E4E7"/>
+        <stop offset="48%" stop-color="#C4C4CC"/>
+        <stop offset="100%" stop-color="#9A9AA4"/>
+      </linearGradient>
+      <linearGradient id="ti-brushed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#EAEAEF"/>
+        <stop offset="28%" stop-color="#CFCFD6"/>
+        <stop offset="64%" stop-color="#B6B6BF"/>
+        <stop offset="100%" stop-color="#9898A2"/>
+      </linearGradient>
+      <linearGradient id="ti-horiz" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#A1A1AA"/>
+        <stop offset="22%" stop-color="#E4E4E7"/>
+        <stop offset="55%" stop-color="#C8C8D0"/>
+        <stop offset="85%" stop-color="#E4E4E7"/>
+        <stop offset="100%" stop-color="#95959F"/>
+      </linearGradient>
+      <linearGradient id="obsidian-shell" x1="0.2" y1="0" x2="0.85" y2="1">
+        <stop offset="0%" stop-color="#45454E"/>
+        <stop offset="38%" stop-color="#27272A"/>
+        <stop offset="78%" stop-color="#18181B"/>
+        <stop offset="100%" stop-color="#111113"/>
+      </linearGradient>
+      <linearGradient id="mouse-rim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#71717A" stop-opacity="0.55"/>
+        <stop offset="45%" stop-color="#52525B" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#18181B" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="orange-key" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F26E1B"/>
+        <stop offset="100%" stop-color="#D95302"/>
+      </linearGradient>
+      <linearGradient id="key-stone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F4F4F1"/>
+        <stop offset="100%" stop-color="#DFDFD9"/>
+      </linearGradient>
+      <linearGradient id="key-slate" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#4B4B54"/>
+        <stop offset="100%" stop-color="#313138"/>
+      </linearGradient>
+      <radialGradient id="led-emerald" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#10B981" stop-opacity="0.75"/>
+        <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="led-orange" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E85D04" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#E85D04" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- #1 标准键盘: 75% anodized aluminum mechanical keyboard -->
+      <g id="art-prod-1">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-porcelain)"/>
+        <line x1="20" y1="126" x2="220" y2="126" stroke="#18181B" stroke-opacity="0.06" stroke-width="1"/>
+        <ellipse cx="122" cy="126" rx="94" ry="11" fill="url(#studio-shadow)"/>
+        <rect x="28" y="34" width="186" height="90" rx="10" fill="#18181B" fill-opacity="0.16"/>
+        <!-- CNC aluminum chassis -->
+        <rect x="26" y="29" width="188" height="90" rx="10" fill="url(#alu-frame)" stroke="#71717A" stroke-opacity="0.45" stroke-width="0.9"/>
+        <rect x="28" y="31" width="184" height="86" rx="8.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.8"/>
+        <!-- Inner recessed keywell -->
+        <rect x="33" y="36" width="174" height="76" rx="5.5" fill="#1E1E22"/>
+        <!-- Row 0: Function row + rotary knob -->
+        <g>
+          <rect x="37" y="40" width="11" height="10" rx="1.8" fill="#B53E00"/>
+          <rect x="37" y="39.2" width="11" height="8.6" rx="1.6" fill="url(#orange-key)"/>
+          <rect x="51" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="51" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="62.5" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="62.5" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="74" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="74" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="85.5" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="85.5" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="99" y="40" width="10" height="10" rx="1.8" fill="#BDBDB5"/>
+          <rect x="99" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="110.5" y="40" width="10" height="10" rx="1.8" fill="#BDBDB5"/>
+          <rect x="110.5" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="122" y="40" width="10" height="10" rx="1.8" fill="#BDBDB5"/>
+          <rect x="122" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="133.5" y="40" width="10" height="10" rx="1.8" fill="#BDBDB5"/>
+          <rect x="133.5" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="147" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="147" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="158.5" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="158.5" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="170" y="40" width="10" height="10" rx="1.8" fill="#27272A"/>
+          <rect x="170" y="39.2" width="10" height="8.6" rx="1.6" fill="url(#key-slate)"/>
+          <!-- Machined rotary encoder knob -->
+          <circle cx="194" cy="44.6" r="6.8" fill="#111113"/>
+          <circle cx="194" cy="44.2" r="5.6" fill="url(#ti-horiz)" stroke="#52525B" stroke-width="0.6"/>
+          <circle cx="194" cy="44.2" r="3.6" fill="#27272A"/>
+          <line x1="194" y1="41.4" x2="194" y2="43.1" stroke="#E85D04" stroke-width="1" stroke-linecap="round"/>
+        </g>
+        <!-- Row 1: Number row -->
+        <g>
+          <rect x="37" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="48.8" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="60.6" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="72.4" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="84.2" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="96" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="107.8" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="119.6" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="131.4" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="143.2" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="155" y="54.2" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="166.8" y="54.2" width="21.5" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="190.4" y="54.2" width="12.2" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+        </g>
+        <!-- Row 2: QWERTY -->
+        <g>
+          <rect x="37" y="67.8" width="15.8" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="54.4" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="66.2" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="78" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="89.8" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="101.6" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="113.4" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="125.2" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="137" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="148.8" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="160.6" y="67.8" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="172.4" y="67.8" width="15.9" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="190.4" y="67.8" width="12.2" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+        </g>
+        <!-- Row 3: Home row + Orange Enter -->
+        <g>
+          <rect x="37" y="81.4" width="19.2" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="57.8" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="69.6" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="81.4" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="93.2" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="105" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="116.8" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="128.6" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="140.4" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="152.2" y="81.4" width="10.2" height="10.2" rx="1.6" fill="url(#key-stone)"/>
+          <rect x="164" y="82.2" width="24.3" height="9.8" rx="1.6" fill="#B53E00"/>
+          <rect x="164" y="81.2" width="24.3" height="9.6" rx="1.6" fill="url(#orange-key)"/>
+          <rect x="190.4" y="81.4" width="12.2" height="10.2" rx="1.6" fill="url(#key-slate)"/>
+        </g>
+        <!-- Row 4: Bottom row + Spacebar + Arrows -->
+        <g>
+          <rect x="37" y="95" width="13.5" height="10.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="52.2" y="95" width="12.2" height="10.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="66.1" y="95" width="12.2" height="10.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="80" y="95" width="66.5" height="10.6" rx="1.8" fill="url(#key-stone)"/>
+          <rect x="148.2" y="95" width="11.2" height="10.6" rx="1.6" fill="url(#key-slate)"/>
+          <rect x="161.2" y="95" width="11.2" height="10.6" rx="1.6" fill="url(#key-slate)"/>
+          <!-- Compact arrow cluster -->
+          <rect x="175" y="98.4" width="8.6" height="7.4" rx="1.2" fill="url(#key-slate)"/>
+          <rect x="184.7" y="92.8" width="8.6" height="6" rx="1.2" fill="url(#key-slate)"/>
+          <rect x="184.7" y="99.6" width="8.6" height="6.2" rx="1.2" fill="url(#key-slate)"/>
+          <rect x="194.4" y="98.4" width="8.6" height="7.4" rx="1.2" fill="url(#key-slate)"/>
+        </g>
+        <!-- Subtle status LED accent -->
+        <circle cx="185.6" cy="44.2" r="2.2" fill="url(#led-emerald)"/>
+        <circle cx="185.6" cy="44.2" r="0.9" fill="#059669"/>
+        <!-- Sculpted keycap homing bars -->
+        <line x1="96.5" y1="88.8" x2="100.1" y2="88.8" stroke="#A1A1AA" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="131.9" y1="88.8" x2="135.5" y2="88.8" stroke="#A1A1AA" stroke-width="0.9" stroke-linecap="round"/>
+        <line x1="108" y1="100.3" x2="118.5" y2="100.3" stroke="#D4D4D8" stroke-width="0.9" stroke-linecap="round"/>
+      </g>
+
+      <!-- #2 无线鼠标: Ergonomic matte-obsidian wireless mouse -->
+      <g id="art-prod-2">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-porcelain)"/>
+        <line x1="20" y1="130" x2="220" y2="130" stroke="#18181B" stroke-opacity="0.06" stroke-width="1"/>
+        <!-- Soft studio shadow -->
+        <ellipse cx="122" cy="130" rx="54" ry="10" fill="url(#studio-shadow)"/>
+        <path d="M126 24 C156 24 169 44 168 78 C167 110 154 132 124 132 C94 132 82 110 83 78 C84 44 96 24 126 24 Z" fill="#111113" fill-opacity="0.14"/>
+        <!-- Side thumb buttons (left flank) -->
+        <path d="M84 58 L80.5 60 C79.8 60.4 79.8 68 80.5 68.8 L83.8 70 Z" fill="#27272A" stroke="#52525B" stroke-width="0.5"/>
+        <path d="M83.6 73 L80.2 74.6 C79.6 75 79.6 82.8 80.3 83.6 L83.5 84.8 Z" fill="#27272A" stroke="#52525B" stroke-width="0.5"/>
+        <!-- Main sculpted body -->
+        <path d="M120 20 C149 20 162 41 161 75 C160 107 148 128 120 128 C92 128 80 107 79 75 C78 41 91 20 120 20 Z" fill="url(#obsidian-shell)" stroke="#111113" stroke-width="0.9"/>
+        <!-- Sculpted palm swell rim highlight -->
+        <path d="M120 22.5 C144 22.5 157 40 157.5 69 C145 55 96 54 83.2 69 C83.5 40 96 22.5 120 22.5 Z" fill="#FFFFFF" fill-opacity="0.06"/>
+        <path d="M120 21 C148 21 161 41 160 75 C159 106 147 127 120 127 C93 127 81 106 80 75 C79 41 92 21 120 21 Z" fill="none" stroke="url(#mouse-rim)" stroke-width="1.2"/>
+        <!-- Primary split button seam -->
+        <path d="M81.5 62 C97 58.2 143 58.2 158.5 62" fill="none" stroke="#09090B" stroke-width="1.3" stroke-opacity="0.85"/>
+        <path d="M82.5 63.2 C97 59.6 143 59.6 157.5 63.2" fill="none" stroke="#71717A" stroke-width="0.6" stroke-opacity="0.35"/>
+        <line x1="120" y1="20.5" x2="120" y2="59.8" stroke="#09090B" stroke-width="1.4"/>
+        <!-- Recessed scroll wheel well -->
+        <rect x="114.2" y="30" width="11.6" height="22" rx="5.8" fill="#0D0D10" stroke="#3F3F46" stroke-width="0.6"/>
+        <!-- Knurled metallic scroll wheel -->
+        <rect x="116.2" y="32.2" width="7.6" height="17.6" rx="3.8" fill="url(#ti-horiz)"/>
+        <g stroke="#3F3F46" stroke-width="0.7" stroke-opacity="0.75">
+          <line x1="117" y1="35.5" x2="123" y2="35.5"/>
+          <line x1="117" y1="38.2" x2="123" y2="38.2"/>
+          <line x1="117" y1="40.9" x2="123" y2="40.9"/>
+          <line x1="117" y1="43.6" x2="123" y2="43.6"/>
+          <line x1="117" y1="46.3" x2="123" y2="46.3"/>
+        </g>
+        <!-- Signature orange DPI LED dot -->
+        <circle cx="120" cy="67" r="4.8" fill="url(#led-orange)"/>
+        <circle cx="120" cy="67" r="1.7" fill="#E85D04"/>
+        <!-- Minimalist anodized palm accent mark -->
+        <rect x="114" y="106" width="12" height="1.8" rx="0.9" fill="#A1A1AA" fill-opacity="0.35"/>
+      </g>
+
+      <!-- #3 便携硬盘: Brushed titanium CNC portable NVMe SSD -->
+      <g id="art-prod-3">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-porcelain)"/>
+        <line x1="20" y1="126" x2="220" y2="126" stroke="#18181B" stroke-opacity="0.06" stroke-width="1"/>
+        <ellipse cx="130" cy="126" rx="74" ry="10" fill="url(#studio-shadow)"/>
+        <!-- Braided USB-C stub cable -->
+        <path d="M84 82 C60 82 52 94 52 106 C52 118 42 119 32 119" fill="none" stroke="#18181B" stroke-opacity="0.16" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M84 80 C60 80 51 92 51 104 C51 116 42 117 31 117" fill="none" stroke="#27272A" stroke-width="5.2" stroke-linecap="round"/>
+        <path d="M84 80 C60 80 51 92 51 104 C51 116 42 117 31 117" fill="none" stroke="#52525B" stroke-width="2.4" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+        <!-- Cable strain relief & USB-C plug -->
+        <rect x="77" y="75.5" width="9" height="9" rx="2" fill="#27272A"/>
+        <rect x="20" y="111.5" width="16" height="11" rx="2.5" fill="#18181B"/>
+        <rect x="33.5" y="112.5" width="2.2" height="9" rx="0.8" fill="#E85D04"/>
+        <rect x="13" y="113.5" width="8" height="7" rx="1.4" fill="url(#ti-brushed)" stroke="#71717A" stroke-width="0.6"/>
+        <!-- Enclosure drop shadow -->
+        <rect x="86" y="47" width="122" height="72" rx="11" fill="#18181B" fill-opacity="0.16"/>
+        <!-- Brushed titanium CNC body -->
+        <rect x="84" y="42" width="122" height="72" rx="11" fill="url(#ti-brushed)" stroke="#71717A" stroke-opacity="0.55" stroke-width="0.9"/>
+        <rect x="86" y="44" width="118" height="68" rx="9.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="0.85"/>
+        <!-- Dark obsidian bumper end-cap -->
+        <path d="M190 42 H195 A11 11 0 0 1 206 53 V103 A11 11 0 0 1 195 114 H190 Z" fill="#27272A"/>
+        <circle cx="198" cy="54" r="1.4" fill="#52525B"/>
+        <circle cx="198" cy="102" r="1.4" fill="#52525B"/>
+        <!-- Precision CNC cooling grooves -->
+        <g>
+          <rect x="97" y="54" width="80" height="3.2" rx="1.6" fill="#71717A" fill-opacity="0.34"/>
+          <rect x="97" y="55" width="80" height="1" rx="0.5" fill="#18181B" fill-opacity="0.18"/>
+          <rect x="97" y="61" width="80" height="3.2" rx="1.6" fill="#71717A" fill-opacity="0.34"/>
+          <rect x="97" y="62" width="80" height="1" rx="0.5" fill="#18181B" fill-opacity="0.18"/>
+          <rect x="97" y="68" width="80" height="3.2" rx="1.6" fill="#71717A" fill-opacity="0.34"/>
+          <rect x="97" y="69" width="80" height="1" rx="0.5" fill="#18181B" fill-opacity="0.18"/>
+          <rect x="97" y="75" width="80" height="3.2" rx="1.6" fill="#71717A" fill-opacity="0.34"/>
+          <rect x="97" y="76" width="80" height="1" rx="0.5" fill="#18181B" fill-opacity="0.18"/>
+          <rect x="97" y="82" width="80" height="3.2" rx="1.6" fill="#71717A" fill-opacity="0.34"/>
+          <rect x="97" y="83" width="80" height="1" rx="0.5" fill="#18181B" fill-opacity="0.18"/>
+        </g>
+        <!-- Capacity micro engraving & emerald LED -->
+        <rect x="97" y="96" width="28" height="2.4" rx="1.2" fill="#52525B" fill-opacity="0.5"/>
+        <rect x="129" y="96" width="12" height="2.4" rx="1.2" fill="#A1A1AA" fill-opacity="0.6"/>
+        <circle cx="174" cy="97.2" r="5" fill="url(#led-emerald)"/>
+        <circle cx="174" cy="97.2" r="1.9" fill="#059669"/>
+      </g>
+
+      <!-- #4 缺货演示商品: Minimalist frosted wireframe modular dock -->
+      <g id="art-prod-4">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-porcelain)"/>
+        <!-- Subtle dashed blueprint grid -->
+        <g stroke="#D4D4D8" stroke-width="0.7" stroke-dasharray="3 3">
+          <line x1="28" y1="52" x2="212" y2="52"/>
+          <line x1="28" y1="80" x2="212" y2="80"/>
+          <line x1="28" y1="108" x2="212" y2="108"/>
+          <line x1="68" y1="22" x2="68" y2="138"/>
+          <line x1="120" y1="22" x2="120" y2="138"/>
+          <line x1="172" y1="22" x2="172" y2="138"/>
+        </g>
+        <!-- CAD registration corner ticks -->
+        <g stroke="#A1A1AA" stroke-width="1.2" fill="none" stroke-linecap="round">
+          <path d="M40 42 H48 M40 42 V50"/>
+          <path d="M200 42 H192 M200 42 V50"/>
+          <path d="M40 124 H48 M40 124 V116"/>
+          <path d="M200 124 H192 M200 124 V116"/>
+        </g>
+        <!-- Dock footprint shadow -->
+        <ellipse cx="120" cy="116" rx="68" ry="6" fill="#18181B" fill-opacity="0.06"/>
+        <!-- Frosted wireframe dock top bevel -->
+        <path d="M62 56 H178 L188 70 H52 Z" fill="#FFFFFF" fill-opacity="0.62" stroke="#71717A" stroke-width="1" stroke-dasharray="4 3" stroke-linejoin="round"/>
+        <!-- Frosted front face -->
+        <rect x="52" y="70" width="136" height="40" rx="4" fill="#FFFFFF" fill-opacity="0.52" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <!-- Wireframe port cutouts -->
+        <rect x="64" y="84" width="18" height="10" rx="3" fill="none" stroke="#71717A" stroke-width="1"/>
+        <rect x="90" y="84" width="18" height="10" rx="3" fill="none" stroke="#71717A" stroke-width="1"/>
+        <rect x="116" y="83" width="24" height="12" rx="2" fill="none" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="2.5 2"/>
+        <rect x="148" y="85" width="26" height="8" rx="1.5" fill="none" stroke="#A1A1AA" stroke-width="1"/>
+        <!-- Subtle orange draft pin -->
+        <circle cx="170" cy="63" r="2.2" fill="none" stroke="#E85D04" stroke-width="1.1"/>
+        <line x1="164" y1="63" x2="150" y2="63" stroke="#E85D04" stroke-width="0.8" stroke-dasharray="2 2"/>
+      </g>
+
+      <!-- #5 下架演示商品: Archived hardware box silhouette -->
+      <g id="art-prod-5">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-muted)"/>
+        <ellipse cx="120" cy="126" rx="62" ry="8" fill="url(#studio-shadow)"/>
+        <!-- Box top flap -->
+        <path d="M78 36 H162 L176 50 H64 Z" fill="#EFEFEC" stroke="#A1A1AA" stroke-width="1"/>
+        <!-- Box front body -->
+        <rect x="64" y="50" width="112" height="72" rx="3" fill="#E4E4E7" stroke="#A1A1AA" stroke-width="1"/>
+        <!-- Lid crease -->
+        <line x1="64" y1="68" x2="176" y2="68" stroke="#A1A1AA" stroke-width="0.8" stroke-dasharray="3 2"/>
+        <!-- Diagonal muted archive tape strip -->
+        <path d="M132 50 L176 92 V106 L118 50 Z" fill="#71717A" fill-opacity="0.22"/>
+        <line x1="132" y1="50" x2="176" y2="92" stroke="#71717A" stroke-opacity="0.3" stroke-width="0.8"/>
+        <line x1="118" y1="50" x2="176" y2="106" stroke="#71717A" stroke-opacity="0.3" stroke-width="0.8"/>
+        <!-- Minimalist archive label -->
+        <rect x="78" y="82" width="44" height="28" rx="2" fill="#F7F7F5" stroke="#B8B8C0" stroke-width="0.8"/>
+        <rect x="84" y="88" width="20" height="3" rx="1" fill="#71717A" fill-opacity="0.65"/>
+        <rect x="84" y="94" width="32" height="2" rx="1" fill="#A1A1AA" fill-opacity="0.7"/>
+        <g fill="#52525B" fill-opacity="0.55">
+          <rect x="84" y="100" width="2" height="6"/>
+          <rect x="88" y="100" width="1" height="6"/>
+          <rect x="91" y="100" width="3" height="6"/>
+          <rect x="96" y="100" width="1" height="6"/>
+          <rect x="99" y="100" width="2" height="6"/>
+          <rect x="103" y="100" width="1" height="6"/>
+          <rect x="106" y="100" width="3" height="6"/>
+        </g>
+        <!-- Minimalist archive notch -->
+        <rect x="108" y="57" width="24" height="4" rx="2" fill="#A1A1AA" fill-opacity="0.5"/>
+      </g>
+
+      <!-- #6 边界测试配件: Braided coiled USB-C cable & brushed-aluminum magnetic desk clip -->
+      <g id="art-prod-6">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-porcelain)"/>
+        <line x1="20" y1="128" x2="220" y2="128" stroke="#18181B" stroke-opacity="0.06" stroke-width="1"/>
+        <!-- Ground studio shadows -->
+        <ellipse cx="86" cy="126" rx="58" ry="8.5" fill="url(#studio-shadow)"/>
+        <ellipse cx="186" cy="126" rx="31" ry="8" fill="url(#studio-shadow)"/>
+        <!-- Left straight braided cable lead to USB-C plug -->
+        <path d="M18 92 H42" stroke="#18181B" stroke-opacity="0.14" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M18 90 H42" stroke="#27272A" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M18 90 H42" stroke="#52525B" stroke-width="2" stroke-dasharray="2.4 2.4" stroke-linecap="round"/>
+        <!-- Left USB-C connector head -->
+        <rect x="13" y="86.5" width="7.5" height="7" rx="1.4" fill="url(#ti-brushed)" stroke="#71717A" stroke-width="0.6"/>
+        <rect x="19" y="84.2" width="13.5" height="11.6" rx="2.4" fill="#18181B"/>
+        <rect x="30.2" y="85.4" width="2.2" height="9.2" rx="0.8" fill="#E85D04"/>
+        <!-- Precision braided USB-C helix coils (rear turns) -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M44 90 C44 68 55 68 56 90" stroke="#18181B" stroke-width="5"/>
+          <path d="M55 90 C55 68 66 68 67 90" stroke="#18181B" stroke-width="5"/>
+          <path d="M66 90 C66 68 77 68 78 90" stroke="#18181B" stroke-width="5"/>
+          <path d="M77 90 C77 68 88 68 89 90" stroke="#18181B" stroke-width="5"/>
+          <path d="M88 90 C88 68 99 68 100 90" stroke="#18181B" stroke-width="5"/>
+        </g>
+        <!-- Braided helix coils (front highlight turns) -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M44 90 C44 109 53 111 55 90" stroke="#27272A" stroke-width="4.8"/>
+          <path d="M44 90 C44 109 53 111 55 90" stroke="#71717A" stroke-width="1.8" stroke-dasharray="2.2 2.6"/>
+          <path d="M55 90 C55 109 64 111 66 90" stroke="#27272A" stroke-width="4.8"/>
+          <path d="M55 90 C55 109 64 111 66 90" stroke="#71717A" stroke-width="1.8" stroke-dasharray="2.2 2.6"/>
+          <path d="M66 90 C66 109 75 111 77 90" stroke="#27272A" stroke-width="4.8"/>
+          <path d="M66 90 C66 109 75 111 77 90" stroke="#71717A" stroke-width="1.8" stroke-dasharray="2.2 2.6"/>
+          <path d="M77 90 C77 109 86 111 88 90" stroke="#27272A" stroke-width="4.8"/>
+          <path d="M77 90 C77 109 86 111 88 90" stroke="#71717A" stroke-width="1.8" stroke-dasharray="2.2 2.6"/>
+          <path d="M88 90 C88 109 97 111 99 90" stroke="#27272A" stroke-width="4.8"/>
+          <path d="M88 90 C88 109 97 111 99 90" stroke="#71717A" stroke-width="1.8" stroke-dasharray="2.2 2.6"/>
+          <path d="M47 77 C50 72 53 72 55 77" stroke="#A1A1AA" stroke-width="0.9" stroke-opacity="0.65"/>
+          <path d="M69 77 C72 72 75 72 77 77" stroke="#A1A1AA" stroke-width="0.9" stroke-opacity="0.65"/>
+          <path d="M91 77 C94 72 97 72 99 77" stroke="#A1A1AA" stroke-width="0.9" stroke-opacity="0.65"/>
+        </g>
+        <!-- Right exit tail into CNC inline aviator coupler -->
+        <path d="M99 90 H112" stroke="#27272A" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M99 90 H112" stroke="#52525B" stroke-width="1.9" stroke-dasharray="2.2 2.2" stroke-linecap="round"/>
+        <!-- Machined aluminum aviator connector with International Orange ring -->
+        <rect x="109" y="82" width="26" height="16" rx="3.2" fill="#18181B" fill-opacity="0.14" transform="translate(0 2)"/>
+        <rect x="109" y="82" width="26" height="16" rx="3.2" fill="url(#ti-brushed)" stroke="#52525B" stroke-width="0.75"/>
+        <rect x="110.5" y="83.4" width="23" height="2.4" rx="1.2" fill="#FFFFFF" fill-opacity="0.5"/>
+        <rect x="118.2" y="82" width="3.6" height="16" fill="#E85D04"/>
+        <line x1="114.5" y1="84" x2="114.5" y2="96" stroke="#71717A" stroke-width="0.7" stroke-opacity="0.7"/>
+        <line x1="126.5" y1="84" x2="126.5" y2="96" stroke="#71717A" stroke-width="0.7" stroke-opacity="0.7"/>
+        <line x1="129.5" y1="84" x2="129.5" y2="96" stroke="#71717A" stroke-width="0.7" stroke-opacity="0.7"/>
+        <rect x="135" y="84.5" width="7.5" height="11" rx="1.8" fill="#27272A"/>
+        <rect x="142.5" y="86.8" width="6.5" height="6.4" rx="1.2" fill="url(#ti-brushed)" stroke="#71717A" stroke-width="0.55"/>
+        <!-- Subtle CAD alignment baseline to magnetic clip -->
+        <line x1="151" y1="90" x2="160" y2="90" stroke="#A1A1AA" stroke-width="0.9" stroke-dasharray="2 2"/>
+        <!-- Minimalist brushed-aluminum magnetic desk cable clip / adapter dock -->
+        <g transform="translate(186, 86)">
+          <!-- Base drop shadow -->
+          <rect x="-26" y="-23" width="52" height="58" rx="14" fill="#18181B" fill-opacity="0.14"/>
+          <!-- Main CNC aluminum rounded block -->
+          <rect x="-26" y="-28" width="52" height="58" rx="14" fill="url(#alu-frame)" stroke="#71717A" stroke-opacity="0.55" stroke-width="0.9"/>
+          <!-- Brushed top chamfer rim -->
+          <rect x="-24" y="-26" width="48" height="54" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.68" stroke-width="0.85"/>
+          <!-- Top machined face -->
+          <rect x="-21" y="-23" width="42" height="39" rx="9" fill="url(#ti-brushed)" stroke="#A1A1AA" stroke-opacity="0.45" stroke-width="0.65"/>
+          <!-- Recessed obsidian silicone cable grip channel -->
+          <rect x="-5.5" y="-23" width="11" height="39" rx="3" fill="#27272A"/>
+          <line x1="-2.2" y1="-21" x2="-2.2" y2="14" stroke="#3F3F46" stroke-width="0.8"/>
+          <line x1="2.2" y1="-21" x2="2.2" y2="14" stroke="#3F3F46" stroke-width="0.8"/>
+          <!-- Anodized International Orange magnetic collar ring -->
+          <circle cx="0" cy="-3.5" r="11.5" fill="url(#ti-horiz)" stroke="#52525B" stroke-width="0.65"/>
+          <circle cx="0" cy="-3.5" r="9.2" fill="none" stroke="#E85D04" stroke-width="2.1"/>
+          <circle cx="0" cy="-3.5" r="6.4" fill="#18181B"/>
+          <!-- Seated magnetic USB-C adapter pin -->
+          <rect x="-3.4" y="-5.3" width="6.8" height="3.6" rx="1.6" fill="url(#ti-brushed)" stroke="#71717A" stroke-width="0.5"/>
+          <!-- Side chamfer edge screws / micro dots -->
+          <circle cx="-15" cy="23" r="1.4" fill="#71717A" fill-opacity="0.55"/>
+          <circle cx="15" cy="23" r="1.4" fill="#71717A" fill-opacity="0.55"/>
+          <!-- Front anodized accent groove -->
+          <rect x="-7" y="21.8" width="14" height="2.4" rx="1.2" fill="#27272A" fill-opacity="0.72"/>
+          <circle cx="0" cy="23" r="0.9" fill="#E85D04"/>
+        </g>
+        <!-- Compact anodized floating detail ring (spare magnetic collar) -->
+        <g transform="translate(186, 40)">
+          <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#18181B" fill-opacity="0.1"/>
+          <rect x="-11" y="-6.5" width="22" height="9" rx="4.5" fill="url(#ti-horiz)" stroke="#52525B" stroke-width="0.65"/>
+          <rect x="-11" y="-2.2" width="22" height="2" fill="#E85D04"/>
+        </g>
+      </g>
+
+      <!-- Fallback: Minimalist geometric hardware cube -->
+      <g id="art-prod-default">
+        <rect x="0" y="0" width="240" height="160" fill="url(#stage-porcelain)"/>
+        <ellipse cx="120" cy="126" rx="52" ry="9" fill="url(#studio-shadow)"/>
+        <polygon points="120,34 166,59 120,84 74,59" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="74,59 120,84 120,126 74,101" fill="#D4D4D8" stroke="#A1A1AA" stroke-width="0.9" stroke-linejoin="round"/>
+        <polygon points="120,84 166,59 166,101 120,126" fill="#27272A" stroke="#18181B" stroke-width="0.9" stroke-linejoin="round"/>
+        <line x1="120" y1="84" x2="120" y2="126" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="0.8"/>
+        <circle cx="120" cy="59" r="3.6" fill="#E85D04"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Sticky Frosted Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <h1>Order Quality Lab</h1>
-        <p class="subtitle">订单、库存、模拟支付、全额退款与对账质量验证工作台</p>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" focusable="false">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#111113"/>
+            <rect x="9" y="10" width="14" height="3" rx="1.5" fill="#FFFFFF"/>
+            <rect x="9" y="16.5" width="18" height="3" rx="1.5" fill="#D4D4D8"/>
+            <rect x="9" y="23" width="10" height="3" rx="1.5" fill="#A1A1AA"/>
+            <circle cx="24.5" cy="24.5" r="4" fill="#E85D04"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1>OrderLab</h1>
+            <span class="brand-tag">PRECISION</span>
+          </div>
+          <p class="subtitle">桌面外设甄选与订单质量工作台</p>
+        </div>
       </div>
+
+      <nav class="mode-switcher" role="tablist" aria-label="视图切换">
+        <button id="tab-storefront" type="button" role="tab" aria-selected="true" aria-controls="view-storefront" class="mode-tab is-active" data-testid="view-tab-storefront">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 7Z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>极简数码商城</span>
+        </button>
+        <button id="tab-qa" type="button" role="tab" aria-selected="false" aria-controls="view-qa" class="mode-tab" data-testid="view-tab-qa">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.8 3h10a2 2 0 0 0 1.8-3L14 9.5V3"/>
+            <path d="M8.5 14h7"/>
+          </svg>
+          <span>QA 测试与审计台</span>
+        </button>
+      </nav>
+
       <div class="topbar-actions">
-        <span id="health-badge" class="pill pill-neutral">服务检测中...</span>
+        <span id="health-badge" class="pill pill-neutral topbar-dev-only">服务检测中...</span>
         <span id="session-badge" class="pill pill-neutral">未登录（匿名）</span>
-        <button id="logout-btn" type="button" class="btn btn-secondary" hidden>退出登录</button>
-        <a class="btn btn-ghost" href="/docs" target="_blank" rel="noopener noreferrer">OpenAPI 文档</a>
+        <button id="account-modal-btn" type="button" class="btn btn-secondary btn-sm" data-testid="account-modal-btn">账号 / 切换</button>
+        <button id="bag-trigger-btn" type="button" class="btn btn-primary btn-sm" data-testid="open-bag-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 7Z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>购物袋</span>
+          <span id="bag-trigger-count" class="bag-count-pill mono">0</span>
+        </button>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-sm" data-testid="logout-btn" hidden>退出登录</button>
+        <a class="btn btn-outline-light btn-sm topbar-dev-only" href="/docs" target="_blank" rel="noopener noreferrer" data-testid="openapi-link">OpenAPI ↗</a>
       </div>
     </div>
   </header>
@@ -25,233 +496,643 @@
   <main class="container">
     <div id="global-banner" class="banner" role="status" aria-live="polite" hidden></div>
 
-    <section class="card" aria-labelledby="auth-heading">
-      <div class="card-header">
-        <div>
-          <h2 id="auth-heading">1. 身份登录与会话状态</h2>
-          <p class="hint">Bearer Token 仅保存在当前页面 JS 内存中（不写入 localStorage/Cookie），刷新页面后需重新登录。</p>
+    <!-- VIEW 1: Minimalist Consumer Tech Storefront (Visible by default) -->
+    <section id="view-storefront" class="workspace-stack" role="tabpanel" aria-labelledby="tab-storefront">
+      <!-- Editorial 2-Column Hero Banner -->
+      <section class="store-hero" aria-labelledby="store-hero-heading">
+        <div class="hero-copy">
+          <span class="eyebrow">DESK HARDWARE SELECTION</span>
+          <h2 id="store-hero-heading">极简桌面外设甄选</h2>
+          <p class="hero-sub">严选办公外设与存储硬件 · 全场实时精准计价</p>
+          <div class="hero-promos">
+            <span class="pill pill-neutral">满 ¥99 免运费</span>
+            <span class="pill pill-warn">满 ¥200 立减 ¥20</span>
+          </div>
+          <div class="hero-actions">
+            <button id="hero-auth-btn" type="button" class="btn btn-primary" data-testid="hero-auth-btn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5 20a7 7 0 0 1 14 0"/>
+              </svg>
+              <span>快速切换演示买家</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/static/assets/hero_desk_cinema.webp" class="hero-cinema-img" alt="OrderLab 极简桌面外设摄影棚实景" decoding="async">
+          <span class="hero-visual-badge">STUDIO DESK EDITION · 实时计价引擎</span>
+        </div>
+      </section>
+
+      <!-- Storefront Filter & Search Toolbar -->
+      <div class="store-toolbar">
+        <div id="store-category-bar" class="cat-bar" role="group" aria-label="商品分类筛选">
+          <button type="button" class="cat-pill is-active" data-cat="all" data-testid="store-cat-all">全部商品</button>
+          <button type="button" class="cat-pill" data-cat="peripheral" data-testid="store-cat-peripheral">键鼠外设</button>
+          <button type="button" class="cat-pill" data-cat="storage" data-testid="store-cat-storage">高速存储</button>
+          <button type="button" class="cat-pill" data-cat="accessory" data-testid="store-cat-accessory">桌面配件</button>
+        </div>
+        <div class="toolbar-right">
+          <input id="store-search-input" type="search" class="store-search" placeholder="搜索商品名称..." aria-label="搜索商品名称">
+          <label class="checkbox-label" data-testid="store-instock-filter">
+            <input id="store-instock-only" type="checkbox">
+            <span>仅看现货</span>
+          </label>
         </div>
       </div>
-      <div class="auth-layout">
-        <form id="login-form" class="login-form">
-          <div class="field">
-            <label for="username-input">用户名</label>
-            <input id="username-input" name="username" type="text" maxlength="64" required autocomplete="off" placeholder="例如 student_a">
+
+      <!-- 3-Column Product Gallery Grid -->
+      <div id="store-product-grid" class="store-grid" aria-live="polite"></div>
+
+      <!-- Consumer Order History -->
+      <section id="store-orders-section" class="card" aria-labelledby="store-orders-heading">
+        <div class="card-header store-orders-head">
+          <div>
+            <span class="eyebrow">MY ORDERS</span>
+            <h2 id="store-orders-heading">我的订单与履约记录</h2>
+            <p class="hint">实时同步付款状态、商品清单与金额明细，时间按北京时间展示。</p>
           </div>
-          <div class="field">
-            <label for="password-input">密码</label>
-            <input id="password-input" name="password" type="password" maxlength="128" required autocomplete="off" placeholder="输入密码">
+        </div>
+
+        <div id="store-orders-guest" class="guest-orders-card">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="6" width="16" height="14" rx="2"/>
+            <path d="M8 6V5a4 4 0 0 1 8 0v1"/>
+            <path d="M9 12h6"/>
+            <path d="M9 16h4"/>
+          </svg>
+          <div>
+            <div class="guest-orders-title">登录后查看您的历史订单</div>
+            <p class="hint-sm">支持一键登录体验下单、支付、取消与全额退款流程。</p>
+          </div>
+          <button id="store-guest-login-btn" type="button" class="btn btn-primary btn-sm" data-testid="store-guest-login-btn">使用演示账号登录 (student_a)</button>
+        </div>
+
+        <div id="store-orders-admin-note" class="admin-note-card" hidden>
+          <div>
+            <div class="guest-orders-title">当前为管理员只读视角</div>
+            <p class="hint-sm">管理员账号无法直接下单或代付，如需体验选购结算请切换至演示买家，或进入审计台查看全平台订单。</p>
           </div>
           <div class="form-actions">
-            <button id="login-btn" type="submit" class="btn btn-primary">登录获取 Token</button>
-            <button id="me-btn" type="button" class="btn btn-secondary" hidden>校验当前会话 (/me)</button>
+            <button id="store-admin-to-buyer-btn" type="button" class="btn btn-primary btn-sm" data-testid="store-admin-to-buyer-btn">切换至演示买家</button>
+            <button id="store-admin-to-qa-btn" type="button" class="btn btn-secondary btn-sm" data-testid="store-admin-to-qa-btn">前往审计台</button>
           </div>
-        </form>
-        <div class="demo-accounts">
-          <div class="demo-title">本地教学演示账号（快捷填入，仅限本地演示）：</div>
-          <div class="demo-buttons">
-            <button type="button" class="btn btn-chip" data-demo-user="student_a" data-demo-pass="Study-A-2027!">student_a（普通用户 A）</button>
-            <button type="button" class="btn btn-chip" data-demo-user="student_b" data-demo-pass="Study-B-2027!">student_b（普通用户 B）</button>
-            <button type="button" class="btn btn-chip" data-demo-user="admin" data-demo-pass="Study-Admin-2027!">admin（管理员）</button>
-          </div>
-          <p class="hint-sm">提示：切换账号可交叉验证订单归属 404 隔离与管理员 403 权限拦截。</p>
         </div>
-      </div>
+
+        <div id="store-orders-content" hidden>
+          <div class="orders-toolbar">
+            <div class="header-tools">
+              <button id="store-orders-prev-btn" type="button" class="btn btn-secondary btn-sm" data-testid="store-orders-prev-btn">上一页</button>
+              <span id="store-orders-page-info" class="mono page-info">第 1 页</span>
+              <button id="store-orders-next-btn" type="button" class="btn btn-secondary btn-sm" data-testid="store-orders-next-btn">下一页</button>
+              <button id="store-orders-refresh-btn" type="button" class="btn btn-secondary btn-sm" data-testid="store-orders-refresh-btn">刷新订单</button>
+            </div>
+          </div>
+          <div id="store-orders-list" class="order-cards-grid"></div>
+        </div>
+      </section>
     </section>
 
-    <section id="customer-workspace" class="workspace-stack">
-      <section class="card" aria-labelledby="catalog-heading">
-        <div class="card-header">
-          <div>
-            <h2 id="catalog-heading">2. 在售商品目录与购物清单</h2>
-            <p class="hint">公开列表包含零库存商品，不包含已下架商品；金额由服务端按整数分实时计算。</p>
-          </div>
-          <div class="header-tools">
-            <label class="checkbox-label">
-              <input id="allow-edge-qty" type="checkbox">
-              <span>允许超库存输入（测 409 拦截）</span>
-            </label>
-            <button id="refresh-products-btn" type="button" class="btn btn-secondary">刷新商品</button>
-          </div>
+    <!-- VIEW 2: Precision QA & Financial Audit Workbench (Hidden by default) -->
+    <section id="view-qa" class="workspace-stack" role="tabpanel" aria-labelledby="tab-qa" hidden>
+      <div class="qa-header-bar card card-compact">
+        <div>
+          <span class="eyebrow">PRECISION QA WORKBENCH</span>
+          <h2>Order Quality Lab · QA 测试与财务审计台</h2>
+          <p class="hint">覆盖订单原子事务、幂等重放、越权隔离、状态机流转与只读账目对账。</p>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>商品名称</th>
-                <th>单价</th>
-                <th>当前库存</th>
-                <th>状态</th>
-                <th>购买数量 (1～99)</th>
-              </tr>
-            </thead>
-            <tbody id="products-tbody"></tbody>
-          </table>
+        <div class="header-tools">
+          <button id="xray-toggle-btn" type="button" class="xray-btn" data-testid="xray-toggle-btn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z"/>
+            </svg>
+            <span>DOM X-Ray</span>
+          </button>
+          <button id="run-all-playbooks-btn" type="button" class="btn btn-primary btn-sm" data-testid="run-all-playbooks-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+            <span>一键连跑 5 大核心剧本</span>
+          </button>
+          <span id="playbooks-summary-badge" class="pill pill-neutral mono">0 / 5 PASS</span>
+        </div>
+      </div>
+
+      <!-- Interactive Order Lifecycle Stepper -->
+      <section class="card card-compact lifecycle-card" aria-labelledby="lifecycle-heading">
+        <div class="lifecycle-head">
+          <div>
+            <span class="eyebrow">ORDER STATE MACHINE</span>
+            <h2 id="lifecycle-heading">订单生命周期状态机</h2>
+          </div>
+          <div id="lifecycle-context" class="lifecycle-context mono">等待触发订单操作或运行下方演练剧本</div>
+        </div>
+        <div id="lifecycle-stepper" class="lifecycle-stepper" role="region" aria-label="订单状态流转图">
+          <div class="step-node" data-state="pending">
+            <div class="step-dot">1</div>
+            <div class="step-meta">
+              <span class="step-code mono">pending</span>
+              <span class="step-title">待支付</span>
+              <span class="step-sub">已原子扣减并占用库存</span>
+            </div>
+          </div>
+          <div class="step-connector" data-edge="pending-paid" aria-hidden="true"></div>
+          <div class="step-node" data-state="paid">
+            <div class="step-dot">2</div>
+            <div class="step-meta">
+              <span class="step-code mono">paid</span>
+              <span class="step-title">已支付</span>
+              <span class="step-sub">记录唯一支付流水</span>
+            </div>
+          </div>
+          <div class="step-connector" data-edge="paid-refunded" aria-hidden="true"></div>
+          <div class="step-node" data-state="refunded">
+            <div class="step-dot">3</div>
+            <div class="step-meta">
+              <span class="step-code mono">refunded</span>
+              <span class="step-title">已退款</span>
+              <span class="step-sub">全额含运费退回并返还库存</span>
+            </div>
+          </div>
+          <div class="step-divider" aria-hidden="true"></div>
+          <div class="step-node step-node-branch" data-state="cancelled">
+            <div class="step-dot">×</div>
+            <div class="step-meta">
+              <span class="step-code mono">cancelled</span>
+              <span class="step-title">已取消</span>
+              <span class="step-sub">待支付取消并一次性释放库存</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="order-builder-heading">
+      <!-- 5 One-Click QA Playbooks -->
+      <section class="card card-compact playbook-section" aria-labelledby="playbook-heading">
         <div class="card-header">
           <div>
-            <h2 id="order-builder-heading">3. 计价试算与幂等下单</h2>
-            <p class="hint">规则：满 20000 分（¥200.00）减 2000 分（¥20.00）；折后满 9900 分（¥99.00）免 1000 分（¥10.00）运费。</p>
+            <span class="eyebrow">ONE-CLICK QA PLAYBOOKS</span>
+            <h2 id="playbook-heading">5 大电商核心测试场景一键演练条</h2>
+            <p class="hint">点击任意剧本将自动调用真实后端接口并逐步断言 HTTP 状态码、库存变化与财务守恒，结果同步写入右下角追踪抽屉。</p>
           </div>
         </div>
-        <div class="builder-grid">
-          <div class="builder-controls">
+        <div id="playbook-grid" class="playbook-grid"></div>
+      </section>
+
+      <!-- Step 01: Auth & Role Isolation -->
+      <section class="card" aria-labelledby="auth-heading">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">STEP 01 · AUTHENTICATION</span>
+            <h2 id="auth-heading">1. 身份登录与角色隔离</h2>
+            <p class="hint">Bearer Token 仅驻留当前页面 JS 内存中（不写入浏览器持久化存储或 Cookie），刷新即清空。</p>
+          </div>
+        </div>
+        <div class="auth-layout">
+          <form id="login-form" class="login-form" data-testid="login-form">
             <div class="field">
-              <label for="idempotency-key-input">Idempotency-Key（1～64 位 ASCII 字母/数字/_/-，区分大小写）</label>
-              <div class="inline-group">
-                <input id="idempotency-key-input" type="text" maxlength="64" placeholder="自动生成唯一请求键">
-                <button id="regen-key-btn" type="button" class="btn btn-secondary">生成新 Key</button>
+              <label for="username-input">用户名</label>
+              <input id="username-input" name="username" type="text" maxlength="64" required autocomplete="off" placeholder="例如 student_a">
+            </div>
+            <div class="field">
+              <label for="password-input">密码</label>
+              <input id="password-input" name="password" type="password" maxlength="128" required autocomplete="off" placeholder="手动输入密码测登录/401，或点右侧免密一键直登">
+            </div>
+            <div class="form-actions">
+              <button id="login-btn" type="submit" class="btn btn-primary" data-testid="login-btn">登录获取 Token</button>
+              <button id="me-btn" type="button" class="btn btn-secondary" data-testid="me-btn" hidden>校验当前会话 (/me)</button>
+            </div>
+          </form>
+          <div class="demo-accounts">
+            <div class="demo-title">本地演示账号 · 支持快捷填入或一键直登</div>
+            <div class="role-switcher-list">
+              <div class="role-row">
+                <div class="role-info">
+                  <span class="role-avatar role-avatar-a">A</span>
+                  <div>
+                    <div class="role-name mono">student_a</div>
+                    <div class="role-desc">普通用户 A · 下单/支付/退款/隔离测试</div>
+                  </div>
+                </div>
+                <div class="role-actions">
+                  <button type="button" class="btn btn-chip" data-demo-user="student_a" data-testid="fill-student-a">填入</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-quick-login="student_a" data-testid="quick-login-student-a">一键登录</button>
+                </div>
+              </div>
+              <div class="role-row">
+                <div class="role-info">
+                  <span class="role-avatar role-avatar-b">B</span>
+                  <div>
+                    <div class="role-name mono">student_b</div>
+                    <div class="role-desc">普通用户 B · 交叉验证订单归属 404</div>
+                  </div>
+                </div>
+                <div class="role-actions">
+                  <button type="button" class="btn btn-chip" data-demo-user="student_b" data-testid="fill-student-b">填入</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-quick-login="student_b" data-testid="quick-login-student-b">一键登录</button>
+                </div>
+              </div>
+              <div class="role-row">
+                <div class="role-info">
+                  <span class="role-avatar role-avatar-admin">AD</span>
+                  <div>
+                    <div class="role-name mono">admin</div>
+                    <div class="role-desc">管理员 · 只读账目对账与全平台审计</div>
+                  </div>
+                </div>
+                <div class="role-actions">
+                  <button type="button" class="btn btn-chip" data-demo-user="admin" data-testid="fill-admin">填入</button>
+                  <button type="button" class="btn btn-dark btn-sm" data-quick-login="admin" data-testid="quick-login-admin">一键登录</button>
+                </div>
               </div>
             </div>
-            <label class="checkbox-label">
-              <input id="keep-key-checkbox" type="checkbox">
-              <span>下单成功后保留当前 Key（用于演示 200 幂等重放或 409 同键改清单冲突）</span>
-            </label>
-            <div class="form-actions">
-              <button id="quote-btn" type="button" class="btn btn-secondary">试算报价 (只读)</button>
-              <button id="create-order-btn" type="button" class="btn btn-primary">提交订单</button>
-              <button id="probe-admin-btn" type="button" class="btn btn-warning">越权测试：访问管理员对账 (预期 403)</button>
+            <p class="hint-sm">提示：切换账号即可交叉验证普通用户越权 403 拦截与订单归属 404 隔离。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QA Customer Workspace -->
+      <section id="customer-workspace" class="workspace-stack">
+        <section class="card" aria-labelledby="catalog-heading">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">STEP 02 · CATALOG &amp; FAULT INJECTION</span>
+              <h2 id="catalog-heading">2. 商品目录与故障注入</h2>
+              <p class="hint">公开目录包含零库存商品，不含已下架商品；金额统一由服务端按整数分精确核算。</p>
             </div>
-            <p class="hint-sm">防连点提示：前端提交期间会临时禁用按钮，但最终防重与库存扣减一致性的保护由服务端事务与唯一约束承担。</p>
+            <div class="header-tools">
+              <span id="cart-count-badge" class="pill pill-sapphire mono">已选 0 件 · ¥0.00</span>
+              <label class="checkbox-label" data-testid="allow-edge-qty-toggle">
+                <input id="allow-edge-qty" type="checkbox">
+                <span>允许超库存输入（测 409 拦截）</span>
+              </label>
+              <button id="refresh-products-btn" type="button" class="btn btn-secondary btn-sm" data-testid="refresh-products-btn">刷新商品</button>
+            </div>
           </div>
-          <div id="quote-result-box" class="summary-box">
-            <div class="summary-empty">选择商品数量并登录普通用户后，点击“试算报价”或“提交订单”。</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>商品名称</th>
+                  <th>单价</th>
+                  <th>当前库存</th>
+                  <th>状态</th>
+                  <th>购买数量 (1～99)</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody"></tbody>
+            </table>
           </div>
-        </div>
+        </section>
+
+        <section class="card" aria-labelledby="order-builder-heading">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">STEP 03 · PRICING &amp; IDEMPOTENCY</span>
+              <h2 id="order-builder-heading">3. 计价试算与幂等下单</h2>
+              <p class="hint">规则：满 20000 分（¥200.00）减 2000 分（¥20.00）；折后满 9900 分（¥99.00）免 1000 分（¥10.00）运费。</p>
+            </div>
+          </div>
+          <div class="builder-grid">
+            <div class="builder-controls">
+              <div id="promo-progress-box" class="promo-card"></div>
+
+              <div class="field">
+                <label for="idempotency-key-input">Idempotency-Key（1～64 位 ASCII 字母/数字/_/-，区分大小写）</label>
+                <div class="inline-group">
+                  <input id="idempotency-key-input" type="text" maxlength="64" placeholder="自动生成唯一请求键">
+                  <button id="regen-key-btn" type="button" class="btn btn-secondary" data-testid="regen-key-btn">生成新 Key</button>
+                </div>
+              </div>
+              <label class="checkbox-label" data-testid="keep-key-toggle">
+                <input id="keep-key-checkbox" type="checkbox">
+                <span>下单成功后保留当前 Key（用于演示 200 幂等重放或 409 同键改清单冲突）</span>
+              </label>
+              <div class="form-actions">
+                <button id="quote-btn" type="button" class="btn btn-secondary" data-testid="quote-btn">试算报价 (只读)</button>
+                <button id="create-order-btn" type="button" class="btn btn-primary" data-testid="create-order-btn">提交订单</button>
+                <button id="probe-admin-btn" type="button" class="btn btn-warning" data-testid="probe-admin-btn">越权测试：访问管理员对账 (预期 403)</button>
+              </div>
+              <p class="hint-sm">防连点说明：前端提交期间会临时禁用按钮，但最终防重与库存原子扣减由服务端事务与唯一约束兜底。</p>
+            </div>
+            <div id="quote-result-box" class="summary-box">
+              <div class="summary-empty">选择商品数量并登录普通用户后，点击“试算报价”或“提交订单”。</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="customer-orders-card" class="card" aria-labelledby="my-orders-heading" hidden>
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">STEP 04 · MY ORDERS</span>
+              <h2 id="my-orders-heading">4. 我的订单（仅本人可见，北京时间 UTC+8）</h2>
+              <p class="hint">待支付订单已原子占用库存，直到主动取消；支付后仅支持全额退款（含运费）。</p>
+            </div>
+            <div class="header-tools">
+              <button id="orders-prev-btn" type="button" class="btn btn-secondary btn-sm" data-testid="orders-prev-btn">上一页</button>
+              <span id="orders-page-info" class="mono page-info">第 1 页</span>
+              <button id="orders-next-btn" type="button" class="btn btn-secondary btn-sm" data-testid="orders-next-btn">下一页</button>
+              <button id="refresh-orders-btn" type="button" class="btn btn-secondary btn-sm" data-testid="refresh-orders-btn">刷新订单</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>订单 ID</th>
+                  <th>状态</th>
+                  <th>创建时间 (北京时间)</th>
+                  <th>商品历史快照</th>
+                  <th>金额明细 (分)</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="customer-orders-tbody"></tbody>
+            </table>
+          </div>
+          <div id="order-detail-panel" class="detail-panel" hidden></div>
+        </section>
       </section>
 
-      <section id="customer-orders-card" class="card" aria-labelledby="my-orders-heading" hidden>
-        <div class="card-header">
-          <div>
-            <h2 id="my-orders-heading">4. 我的订单（仅本人可见，时间展示为北京时间 UTC+8）</h2>
-            <p class="hint">待支付订单已占用库存，直到主动取消；支付后仅支持全额退款（含运费）。</p>
-          </div>
-          <div class="header-tools">
-            <button id="orders-prev-btn" type="button" class="btn btn-secondary">上一页</button>
-            <span id="orders-page-info" class="mono">第 1 页</span>
-            <button id="orders-next-btn" type="button" class="btn btn-secondary">下一页</button>
-            <button id="refresh-orders-btn" type="button" class="btn btn-secondary">刷新订单</button>
-          </div>
+      <!-- Admin Quick-Switch Hint (visible when non-admin in QA view) -->
+      <div id="admin-switch-hint" class="card card-compact admin-hint-card">
+        <div class="admin-hint-copy">
+          <span class="eyebrow">ADMIN FINANCIAL AUDIT</span>
+          <h3>账目对账与全平台审计仪表盘</h3>
+          <p class="hint-sm">当前非管理员会话，切换至 admin 账号后可只读查看支付/退款守恒盾牌、异常明细与全量下架商品。</p>
+          <div id="pb5-audit-receipt" class="pb5-audit-receipt" hidden></div>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>订单 ID</th>
-                <th>状态</th>
-                <th>创建时间 (北京时间)</th>
-                <th>商品历史快照</th>
-                <th>金额明细 (分)</th>
-                <th>操作</th>
-              </tr>
-            </thead>
-            <tbody id="customer-orders-tbody"></tbody>
-          </table>
-        </div>
-        <div id="order-detail-panel" class="detail-panel" hidden></div>
-      </section>
-    </section>
-
-    <section id="admin-workspace" class="workspace-stack" hidden>
-      <section class="card" aria-labelledby="admin-reconcile-heading">
-        <div class="card-header">
-          <div>
-            <h2 id="admin-reconcile-heading">管理员 1：账目对账汇总（只读）</h2>
-            <p class="hint">独立汇总支付表与退款表后关联订单表；发现异常只报告不自动修复。</p>
-          </div>
-          <div class="header-tools">
-            <button id="refresh-reconcile-btn" type="button" class="btn btn-primary">刷新对账结果</button>
-          </div>
-        </div>
-        <div id="reconcile-summary" class="kpi-grid"></div>
-        <div id="reconcile-anomalies-wrap" class="table-wrap" hidden>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>异常类别</th>
-                <th>订单 ID</th>
-                <th>流水 ID</th>
-                <th>期望 (支付/退款笔数与分)</th>
-                <th>实际 (支付/退款笔数与分)</th>
-              </tr>
-            </thead>
-            <tbody id="reconcile-anomalies-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="admin-products-heading">
-        <div class="card-header">
-          <div>
-            <h2 id="admin-products-heading">管理员 2：全部商品只读列表（含已下架）</h2>
-            <p class="hint">用于验证普通用户列表与管理员列表的角色隔离差异。</p>
-          </div>
-          <button id="refresh-admin-products-btn" type="button" class="btn btn-secondary">刷新全部商品</button>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>商品名称</th>
-                <th>单价</th>
-                <th>当前库存</th>
-                <th>上下架状态</th>
-              </tr>
-            </thead>
-            <tbody id="admin-products-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="admin-orders-heading">
-        <div class="card-header">
-          <div>
-            <h2 id="admin-orders-heading">管理员 3：全平台订单（只读分页）</h2>
-            <p class="hint">V1 规则：管理员可审计全部用户订单，不允许代用户支付、取消或退款。</p>
-          </div>
-          <div class="header-tools">
-            <button id="admin-orders-prev-btn" type="button" class="btn btn-secondary">上一页</button>
-            <span id="admin-orders-page-info" class="mono">第 1 页</span>
-            <button id="admin-orders-next-btn" type="button" class="btn btn-secondary">下一页</button>
-            <button id="refresh-admin-orders-btn" type="button" class="btn btn-secondary">刷新全量订单</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>订单 ID</th>
-                <th>用户 ID</th>
-                <th>状态</th>
-                <th>创建时间 (北京时间)</th>
-                <th>商品快照</th>
-                <th>金额明细 (分)</th>
-              </tr>
-            </thead>
-            <tbody id="admin-orders-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </section>
-
-    <section class="card" aria-labelledby="inspector-heading">
-      <div class="card-header">
-        <div>
-          <h2 id="inspector-heading">接口请求追踪面板（QA Request Inspector）</h2>
-          <p class="hint">记录最近 HTTP 状态码、服务端返回的 X-Request-ID 与脱敏 JSON 响应，便于对照服务端日志排障。</p>
-        </div>
-        <button id="clear-inspector-btn" type="button" class="btn btn-secondary">清空记录</button>
+        <button id="switch-to-admin-btn" type="button" class="btn btn-dark btn-sm" data-testid="switch-to-admin-btn">一键切换 admin 查看财务对账仪表盘</button>
       </div>
-      <div id="inspector-list" class="inspector-list">
-        <div class="summary-empty">尚无请求记录。</div>
-      </div>
+
+      <!-- Admin Workspace -->
+      <section id="admin-workspace" class="workspace-stack" hidden>
+        <section class="card" aria-labelledby="admin-reconcile-heading">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">ADMIN AUDIT · LEDGER RECONCILIATION</span>
+              <h2 id="admin-reconcile-heading">管理员 1：账目对账汇总仪表盘（只读）</h2>
+              <p class="hint">独立汇总支付表与退款表后关联订单表；发现异常只报告不自动修复，确保审计可信。</p>
+            </div>
+            <div class="header-tools">
+              <button id="refresh-reconcile-btn" type="button" class="btn btn-primary btn-sm" data-testid="refresh-reconcile-btn">刷新对账结果</button>
+            </div>
+          </div>
+          <div id="reconcile-summary" class="kpi-grid"></div>
+          <div id="reconcile-anomalies-wrap" class="table-wrap" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>异常类别</th>
+                  <th>订单 ID</th>
+                  <th>流水 ID</th>
+                  <th>期望 (支付/退款笔数与分)</th>
+                  <th>实际 (支付/退款笔数与分)</th>
+                </tr>
+              </thead>
+              <tbody id="reconcile-anomalies-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="admin-products-heading">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">ADMIN CATALOG</span>
+              <h2 id="admin-products-heading">管理员 2：全部商品只读列表（含已下架）</h2>
+              <p class="hint">用于验证普通用户列表与管理员列表的角色隔离差异。</p>
+            </div>
+            <button id="refresh-admin-products-btn" type="button" class="btn btn-secondary btn-sm" data-testid="refresh-admin-products-btn">刷新全部商品</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>商品名称</th>
+                  <th>单价</th>
+                  <th>当前库存</th>
+                  <th>上下架状态</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="admin-orders-heading">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">ADMIN ORDERS</span>
+              <h2 id="admin-orders-heading">管理员 3：全平台订单（只读分页）</h2>
+              <p class="hint">V1 规则：管理员可审计全部用户订单，不允许代用户支付、取消或退款。</p>
+            </div>
+            <div class="header-tools">
+              <button id="admin-orders-prev-btn" type="button" class="btn btn-secondary btn-sm" data-testid="admin-orders-prev-btn">上一页</button>
+              <span id="admin-orders-page-info" class="mono page-info">第 1 页</span>
+              <button id="admin-orders-next-btn" type="button" class="btn btn-secondary btn-sm" data-testid="admin-orders-next-btn">下一页</button>
+              <button id="refresh-admin-orders-btn" type="button" class="btn btn-secondary btn-sm" data-testid="refresh-admin-orders-btn">刷新全量订单</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>订单 ID</th>
+                  <th>用户 ID</th>
+                  <th>状态</th>
+                  <th>创建时间 (北京时间)</th>
+                  <th>商品快照</th>
+                  <th>金额明细 (分)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- R01-R10 QA Coverage Dossier -->
+      <section id="qa-dossier-section" class="card" aria-labelledby="qa-dossier-heading">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">QA COVERAGE MATRIX · R01–R10</span>
+            <h2 id="qa-dossier-heading">质量覆盖档案与用例追踪矩阵</h2>
+            <p class="hint">与 docs/16-test-cases.md 保持对齐，关联对应 Pytest 模块、Postman 集合与一键演练剧本。</p>
+          </div>
+        </div>
+        <div class="dossier-summary-bar mono">10 大验收域 · 48 条测试用例 · 28 项 Pytest 自动化 · 6 线程 MySQL 8 并发验证</div>
+        <div id="qa-dossier-filters" class="dossier-filters" role="group" aria-label="验收域筛选">
+          <button type="button" class="dossier-chip is-active" data-filter="all" data-testid="dossier-filter-all">全部 (R01–R10)</button>
+          <button type="button" class="dossier-chip" data-filter="p0" data-testid="dossier-filter-p0">P0 核心</button>
+          <button type="button" class="dossier-chip" data-filter="idempotency" data-testid="dossier-filter-idempotency">幂等与并发</button>
+          <button type="button" class="dossier-chip" data-filter="finance" data-testid="dossier-filter-finance">计价与账目</button>
+          <button type="button" class="dossier-chip" data-filter="security" data-testid="dossier-filter-security">安全与隔离</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>域编号 / 优先级</th>
+                <th>验收主题</th>
+                <th>验收域</th>
+                <th>用例范围</th>
+                <th>Pytest 模块</th>
+                <th>Postman 集合</th>
+                <th>联动演练</th>
+              </tr>
+            </thead>
+            <tbody id="qa-dossier-tbody"></tbody>
+          </table>
+        </div>
+      </section>
     </section>
   </main>
+
+  <!-- Slide-Over Shopping Bag Drawer (sibling of <main>) -->
+  <div id="bag-drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="bag-drawer" class="bag-drawer" role="dialog" aria-modal="true" aria-label="购物袋" hidden>
+    <div class="bag-head">
+      <div class="bag-head-title">
+        <h2>购物袋</h2>
+        <span id="bag-header-count" class="pill pill-neutral mono">0 件</span>
+      </div>
+      <button id="bag-close-btn" type="button" class="btn btn-secondary btn-sm" aria-label="关闭购物袋" data-testid="bag-close-btn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="bag-body">
+      <div id="bag-promo-box"></div>
+      <div id="bag-items-list"></div>
+      <div id="bag-cross-sell" hidden></div>
+    </div>
+    <div class="bag-foot">
+      <div id="bag-footer-guest" hidden>
+        <p class="hint-sm">结算前请先登录演示买家账号，购物车内容会自动保留。</p>
+        <button id="bag-guest-login-btn" type="button" class="btn btn-primary" data-testid="bag-guest-login-btn">一键登录 student_a 并结算</button>
+      </div>
+      <div id="bag-footer-checkout" hidden>
+        <div id="bag-summary-box"></div>
+        <div class="form-actions">
+          <button id="bag-quote-btn" type="button" class="btn btn-secondary" data-testid="bag-quote-btn">核验实付报价</button>
+          <button id="bag-checkout-btn" type="button" class="btn btn-primary" data-testid="bag-checkout-btn">提交订单</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Account Quick-Switch Modal -->
+  <div id="account-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="account-modal" class="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" hidden>
+      <div class="bag-head">
+        <div>
+          <span class="eyebrow">DEMO ACCOUNT SWITCH</span>
+          <h2 id="account-modal-title">快速切换演示账号</h2>
+        </div>
+        <button id="account-modal-close" type="button" class="btn btn-secondary btn-sm" aria-label="关闭账号弹窗" data-testid="account-modal-close">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="account-current-info" class="account-current-info"></div>
+      <div class="role-switcher-list">
+        <div class="role-row">
+          <div class="role-info">
+            <span class="role-avatar role-avatar-a">A</span>
+            <div>
+              <div class="role-name mono">student_a</div>
+              <div class="role-desc">演示买家 A · 选购、支付与退款体验</div>
+            </div>
+          </div>
+          <div class="role-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-quick-login="student_a" data-testid="modal-login-student-a">一键登录</button>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-info">
+            <span class="role-avatar role-avatar-b">B</span>
+            <div>
+              <div class="role-name mono">student_b</div>
+              <div class="role-desc">演示买家 B · 独立订单空间体验</div>
+            </div>
+          </div>
+          <div class="role-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-quick-login="student_b" data-testid="modal-login-student-b">一键登录</button>
+          </div>
+        </div>
+        <div class="role-row">
+          <div class="role-info">
+            <span class="role-avatar role-avatar-admin">AD</span>
+            <div>
+              <div class="role-name mono">admin</div>
+              <div class="role-desc">平台管理员 · 只读审计与财务对账视角</div>
+            </div>
+          </div>
+          <div class="role-actions">
+            <button type="button" class="btn btn-dark btn-sm" data-quick-login="admin" data-testid="modal-login-admin">一键登录</button>
+          </div>
+        </div>
+      </div>
+      <div class="account-modal-foot">
+        <button id="account-goto-qa-btn" type="button" class="btn btn-secondary btn-sm" data-testid="account-goto-qa-btn">前往 QA 工作台手动登录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div id="product-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" hidden>
+      <button id="product-modal-close" type="button" class="btn btn-secondary btn-sm pm-close-btn" aria-label="关闭商品详情" data-testid="product-modal-close">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+      <div id="product-modal-body" class="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Collapsible Request Inspector -->
+  <button id="inspector-fab" type="button" class="inspector-fab" data-testid="inspector-fab" aria-expanded="false" aria-controls="inspector-drawer">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="4 17 10 11 4 5"/>
+      <line x1="12" y1="19" x2="20" y2="19"/>
+    </svg>
+    <span id="inspector-last-dot" class="inspector-dot" aria-hidden="true"></span>
+    <span class="inspector-fab-label">API 请求追踪</span>
+    <span id="inspector-count-badge" class="bag-count-pill mono">0</span>
+  </button>
+
+  <section id="inspector-drawer" class="inspector-drawer" aria-labelledby="inspector-heading" hidden>
+    <div class="inspector-chrome">
+      <div class="window-dots" aria-hidden="true">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <div class="inspector-title">
+        <h2 id="inspector-heading">orderlab-inspector — 请求追踪面板</h2>
+      </div>
+      <div class="header-tools">
+        <button id="clear-inspector-btn" type="button" class="btn btn-inspector-clear btn-sm" data-testid="clear-inspector-btn">清空记录</button>
+        <button id="close-inspector-btn" type="button" class="btn btn-inspector-clear btn-sm" data-testid="close-inspector-btn" aria-label="收起追踪面板">收起</button>
+      </div>
+    </div>
+    <p class="inspector-hint">记录最近 25 条 HTTP 状态码、耗时、服务端 X-Request-ID（支持一键复制）与脱敏 cURL 命令。</p>
+    <div id="inspector-list" class="inspector-list">
+      <div class="inspector-empty">尚无请求记录。</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>OrderLab · 极简桌面外设与个人软件测试实践项目 · 全部金额按整数分核算（CNY） · 时间统一展示为北京时间（UTC+8）</span>
+  </footer>
 
   <script src="/static/app.js" defer></script>
 </body>
